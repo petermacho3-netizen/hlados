@@ -214,7 +214,7 @@ footer{max-width:680px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-i
 <script>
 "use strict";
 /* ---------- nastavenia ---------- */
-const CHUTE = [["Mäsité","maso","🥩"],["Hydina","hydina","🍗"],["Ryby a morské plody","ryba","🐟"],["Vegetariánske","veget","🥕"],["Vegánske","vegan","🌱"],
+const CHUTE = [["Mäsité","maso","🥩"],["Hydina","hydina","🍗"],["Divina","divina","🦌"],["Ryby a morské plody","ryba","🐟"],["Vegetariánske","veget","🥕"],["Vegánske","vegan","🌱"],
  ["Cestoviny","cestoviny","🍝"],["Ryža a obilniny","ryza","🍚"],["Polievka","polievka","🍲"],["Šalát","salat","🥗"],["Jednohrncové","jednohrnec","🥘"],
  ["Snack a rýchlovka","snack","🥪"],["Raňajky","ranajky","🍳"],["Sladké a dezert","sladke","🍰"],["Pečenie","pecenie","🥧"],["Tradičné slovenské","sk","🥔"],
  ["Talianske","it","🍕"],["Ázijské","azia","🥢"],["Mexické","mex","🌮"],["Niečo ľahké","lahke","🍃"],["Prekvap ma","","🎲"]];
@@ -226,7 +226,7 @@ const NAR_TXT = ["","ľahká","stredná","ťažká"];
 const EMO_TAG = [["polievka","🍲"],["sladke","🍰"],["ranajky","🍳"],["salat","🥗"],["cestoviny","🍝"],["ryba","🐟"],["hydina","🍗"],["maso","🥩"],["ryza","🍚"],["pecenie","🥧"],["snack","🥪"],["vegan","🌱"],["veget","🥕"]];
 const STOP = new Set(["kyslá","biely","biela","tvrdý","hladká","polohrubá","hrubá","sladká","údená","štipľavá","čierne","červená","červené","krájané","sušené","sušený","mleté","celé","čerstvý","jarná","grécky","detská","olivový","kokosové","sójová","rybacia","balkánsky","práškový","vanilkový","nové","rímska","hovädzie","hovädzí","bravčové","bravčová","bravčový","kuracie","kuracia","morčacie","kačacie","jahňacie","teľacie","smotana"]);
 
-let DB=[], KARTY=[], ZAKLAD=new Set(), KORENINY=new Set(), SUB={}, LAKTOZA=new Set(), VSETKY=[];
+let DB=[], KARTY=[], ZAKLAD=new Set(), KORENINY=new Set(), SUB={}, LAKTOZA=new Set(), VSETKY=[], NAHR={}, SKRYTE=new Set(), ZASOBY=new Set();
 let S = {view:"wizard",step:0,chut:[],sur:[],karta:0,hladaj:"",dokupit:true,cas:45,dosp:2,deti:0,nar:1,intol:[],
          vysledky:[],strana:0,oznam:"",recept:null,krok:-1,mam:[],hotovo:[]};
 let T={krok:null,koniec:0,celkom:0,zvoni:false,pauza:0}, tik=null, audio=null, zamok=null, hlas=null;
@@ -248,8 +248,13 @@ function h(tag,attrs,...deti){
   return el;
 }
 const bezL=()=>S.intol.includes("L");
-const nazov=n=>bezL()&&SUB[n]?SUB[n][0]:n;
-const mamSur=(mam,n)=>mam.has(n)||(SUB[n]||[]).some(x=>mam.has(x));
+function nazov(n){
+  if(NAHR[n]){const m=NAHR[n].filter(x=>S.sur.includes(x)&&!(S.intol.includes("B")&&/bravč|mix/.test(x)));
+    if(m.length)return m[0];return S.intol.includes("B")?"mleté hovädzie alebo kuracie":"mleté mäso (mix alebo hovädzie)";}
+  return bezL()&&SUB[n]?SUB[n][0]:n;
+}
+const mamSur=(mam,n)=>mam.has(n)||(SUB[n]||[]).some(x=>mam.has(x))||(NAHR[n]||[]).some(x=>mam.has(x));
+const mekke=n=>KORENINY.has(n)||ZASOBY.has(n);
 const prepni=(pole,x)=>{const i=pole.indexOf(x);i<0?pole.push(x):pole.splice(i,1);};
 const casText=m=>m<60?m+" min":(Math.floor(m/60)+" h"+(m%60?" "+(m%60)+" min":""));
 const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
@@ -280,7 +285,7 @@ function mnozstvo(s,f){
 function kmene(n){
   const w=n.toLowerCase().replace(/\(.*\)/,"").split(/\s+/).filter(x=>x.length>=3&&!STOP.has(x));
   const out=w.map(x=>x.slice(0,Math.max(3,x.length-2)));
-  if(/kurac|bravč|hovädz|morč|jahňa|teľa|krkov|panen|karé|plieck|bôčik|steak/.test(n))out.push("mäs");
+  if(/kurac|bravč|hovädz|morč|jahňa|teľa|krkov|panen|karé|plieck|bôčik|steak|srnč|diviač|jelen|mleté/.test(n))out.push("mäs");
   if(/losos|tresk|pstruh|kapor|rybie/.test(n))out.push("ryb");
   return out;
 }
@@ -292,8 +297,8 @@ function hladaj(){
   let seed=Date.now()%100000; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
   const vyhod=DB.map(r=>{
     for(const c of r.a){ if(c==="L"&&zakaz.has("L")){ if(r.s.some(s=>LAKTOZA.has(s[2])&&!SUB[s[2]])) return null; continue; } if(zakaz.has(c)) return null; }
-    const hlavne=r.s.filter(s=>!ZAKLAD.has(s[2])&&!KORENINY.has(s[2]));
-    const kor=r.s.filter(s=>KORENINY.has(s[2])&&!ZAKLAD.has(s[2]));
+    const hlavne=r.s.filter(s=>!ZAKLAD.has(s[2])&&!mekke(s[2]));
+    const kor=r.s.filter(s=>mekke(s[2])&&!ZAKLAD.has(s[2]));
     const chyba=maSur?hlavne.filter(s=>!mamSur(mam,s[2])).map(s=>nazov(s[2])):[];
     const chybaKor=maSur?kor.filter(s=>!mamSur(mam,s[2])).length:0;
     const zhoda=tagy.filter(t=>r.t.includes(t)).length;
@@ -319,9 +324,23 @@ function hladaj(){
   }
   S.vysledky=vysl.map(v=>({id:v.r.id,chyba:v.chyba}));S.strana=0;
   const presne=vyhod.filter(tiery[0]).length;
+  const P={cas:v=>v.r.c<=S.cas,nar:v=>v.r.q<=S.nar,chut:v=>!tagy.length||v.zhoda>0,sur:v=>!maSur||v.chyba.length<=lim};
+  const bez=k=>vyhod.filter(v=>Object.keys(P).every(x=>x===k||P[x](v))).length;
+  let rady={cas:"viac času",nar:"vyššiu náročnosť",chut:"inú alebo žiadnu chuť",sur:S.dokupit?"viac surovín (väčšine receptov chýbajú 4 a viac vecí)":"možnosť pár vecí dokúpiť"};
+  let naj=null;for(const k of ["cas","sur","nar"]){const c=bez(k);if(c>presne&&(!naj||c>naj[1]))naj=[k,c];}
+  if(!naj){const c=bez("chut");if(c>presne)naj=["chut",c];}
+  if(naj&&naj[0]==="cas"){const pot=vyhod.filter(v=>P.nar(v)&&P.chut(v)&&P.sur(v)).map(v=>v.r.c).sort((x,y)=>x-y);if(pot.length)rady.cas="aspoň "+casText(Math.ceil(pot[Math.min(pot.length-1,2)]/15)*15);}
+  const pocet=n=>n+(n===1?" recept":n>1&&n<5?" recepty":" receptov");
+  let preco2="";
+  if((!naj||naj[0]==="chut")&&tagy.length){
+    const kand=vyhod.filter(P.chut).map(v=>({v,zle:["cas","nar","sur"].filter(k=>!P[k](v))})).sort((x,y)=>x.zle.length-y.zle.length||y.v.sk-x.v.sk)[0];
+    if(kand&&kand.zle.length){const t={cas:"čas aspoň "+casText(Math.ceil(kand.v.r.c/15)*15),nar:"náročnosť "+NAR_TXT[kand.v.r.q],sur:"dokúpiť "+kand.v.chyba.length+" veci"};
+      preco2=" S touto chuťou by najbližší recept ("+kand.v.r.n+") potreboval: "+kand.zle.map(k=>t[k]).join(", ")+".";naj=null;}
+  }
+  const preco=preco2?preco2:naj?" Najviac obmedzuje "+({cas:"čas",nar:"náročnosť",chut:"zvolená chuť",sur:"chýbajúce suroviny"})[naj[0]]+" – keby si zvolil "+rady[naj[0]]+", bolo by ich "+naj[1]+".":"";
   S.oznam=!vysl.length?"Pre tieto obmedzenia nemám žiadny recept. Skús uvoľniť niektorú intoleranciu alebo chuť.":
-    presne<10?(presne?"Presne podľa zadania mám "+presne+(presne===1?" recept":presne<5?" recepty":" receptov")+". Ďalšie sú najbližšie podobné – môžu trvať dlhšie, byť náročnejšie alebo chcieť viac dokúpiť.":
-      "Presne podľa zadania nemám žiadny recept. Tu sú najbližšie podobné – pozri, čo treba dokúpiť alebo koľko trvajú."):"";
+    presne<10?(presne?"Presne podľa zadania mám "+pocet(presne)+", ďalšie sú najbližšie podobné."+preco:
+      "Presne podľa zadania nemám žiadny recept, tu sú najbližšie podobné."+preco):"";
   ist("list");
 }
 
@@ -377,11 +396,11 @@ function vWizard(){
           return h("button",{type:"button",class:"cat",role:"tab","aria-selected":String(i===S.karta),onclick:e=>{S.karta=i;render();document.querySelectorAll(".cat")[i]?.scrollIntoView({inline:"center",block:"nearest"});}},n,p?h("b",{text:p}):null);})),
         h("section",{class:"group",role:"tabpanel"},
           h("div",{class:"group-h"},h("h3",{text:nazovKarty}),
-            h("button",{type:"button",class:"linkbtn",onclick:()=>{const vsetky=zoznam.every(x=>ZAKLAD.has(x)||S.sur.includes(x));
-              if(vsetky)S.sur=S.sur.filter(x=>!zoznam.includes(x));else zoznam.forEach(x=>{if(!S.sur.includes(x)&&!ZAKLAD.has(x))S.sur.push(x);});uloz();render();}},
-              zoznam.every(x=>ZAKLAD.has(x)||S.sur.includes(x))?"Zrušiť všetko":"Označiť všetko")),
+            h("button",{type:"button",class:"linkbtn",onclick:()=>{const vsetky=zoznam.every(x=>ZAKLAD.has(x)||SKRYTE.has(x)||S.sur.includes(x));
+              if(vsetky)S.sur=S.sur.filter(x=>!zoznam.includes(x));else zoznam.forEach(x=>{if(!S.sur.includes(x)&&!ZAKLAD.has(x)&&!SKRYTE.has(x))S.sur.push(x);});uloz();render();}},
+              zoznam.every(x=>ZAKLAD.has(x)||SKRYTE.has(x)||S.sur.includes(x))?"Zrušiť všetko":"Označiť všetko")),
           nazovKarty==="Bez laktózy"?h("p",{class:"note",text:"Bezlaktózové a rastlinné výrobky. Recepty s mliekom, smotanou či syrom ti s nimi ponúknem aj pri intolerancii na laktózu."}):null,
-          h("div",{class:"chips"},zoznam.filter(x=>!ZAKLAD.has(x)).map(x=>chipSur(x)))));
+          h("div",{class:"chips"},zoznam.filter(x=>!ZAKLAD.has(x)&&!SKRYTE.has(x)).map(x=>chipSur(x)))));
     }
     out.push(h("label",{class:"toggle"},h("input",{type:"checkbox",id:"dokupit",checked:S.dokupit,onchange:e=>{S.dokupit=e.target.checked;}}),h("span",{text:"Pár vecí môžem dokúpiť (najviac 3)"})),
       h("p",{class:"note"},S.sur.length?["Vybrané: ",h("b",{text:String(S.sur.length)})," · ",h("button",{type:"button",class:"linkbtn",onclick:()=>{S.sur=[];uloz();render();}},"Vymazať výber")]:"Nič nevybrané – ponúknem recepty pre bežne zásobenú domácnosť."));
@@ -456,7 +475,7 @@ function vDetail(R,f){
       h("p",{class:"note",text:"Odškrtni, čo máš nachystané na linke."}),
       h("ul",{class:"ing"},R.s.map((s,i)=>h("li",null,h("label",null,h("input",{type:"checkbox",id:"sur"+i,checked:!!S.mam[i],onchange:e=>{S.mam[i]=e.target.checked;}}),
         h("span",{class:"amt",text:mnozstvo(s,f)}),h("span",null,nazov(s[2]),s[3]?h("span",{class:"muted",text:" ("+s[3]+")"}):null),
-        S.sur.length&&!mamSur(mam,s[2])&&!ZAKLAD.has(s[2])?h("span",{class:"tag"+(KORENINY.has(s[2])?" soft":""),text:KORENINY.has(s[2])?"ak máš":"dokúpiť"}):null))))),
+        S.sur.length&&!mamSur(mam,s[2])&&!ZAKLAD.has(s[2])?h("span",{class:"tag"+(mekke(s[2])?" soft":""),text:mekke(s[2])?"ak máš":"dokúpiť"}):null))))),
     f>2.5?h("p",{class:"notice",text:"Varíš veľké množstvo – použi väčší hrniec alebo pekáč a počítaj s o niečo dlhším varením či pečením."}):null];
 }
 function vCook(){
@@ -521,7 +540,8 @@ document.addEventListener("keydown",e=>{if(S.view!=="cook"||e.target.tagName==="
 Promise.all([fetch("data/recepty.json").then(r=>r.json()),fetch("data/suroviny.json").then(r=>r.json())]).then(([rec,sur])=>{
   DB=rec;KARTY=sur.karty;ZAKLAD=new Set(sur.zaklad);SUB=sur.bezlaktozy||{};LAKTOZA=new Set(sur.laktoza||[]);
   KORENINY=new Set((KARTY.find(k=>k[0].startsWith("Koreniny"))||[0,[]])[1]);
-  VSETKY=KARTY.flatMap(k=>k[1]).filter(x=>!ZAKLAD.has(x));
+  NAHR=sur.nahrady||{};SKRYTE=new Set(sur.skryte||[]);ZASOBY=new Set(sur.zasoby||[]);
+  VSETKY=KARTY.flatMap(k=>k[1]).filter(x=>!ZAKLAD.has(x)&&!SKRYTE.has(x));
   const vs=new Set(VSETKY);S.sur=S.sur.filter(x=>vs.has(x));
   document.getElementById("pocet").textContent=DB.length+" receptov";
   render();
