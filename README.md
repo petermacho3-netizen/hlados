@@ -20,6 +20,7 @@ Krátky popis jedla.
 Typy: `polievka, hlavne, salat, cestoviny, ryza, jednohrnec, snack, ranajky, sladke, pecenie, lahke, priloha`.
 Suroviny musia mať názov presne zo zoznamu v `build.py`. Mäso, vegán, alergény a kuchyňa sa doplnia automaticky.
 
-3. Spusti `python3 build.py` – skontroluje recepty a vytvorí `data/recepty.json`.
+3. Krok „Príprava surovín“ (ako nakrájať mäso a zeleninu) a rady „Ako na to“ sa doplnia automaticky (`priprava.py`). Ak v kroku napíšeš napr. „Mäso nakrájaj na prúžky“, použije sa to.
+4. Spusti `python3 build.py` – skontroluje recepty a vytvorí `data/recepty.json`.
 
 © 2026 Ing. Peter Macho. Všetky práva vyhradené.

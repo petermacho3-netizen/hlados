@@ -16,6 +16,8 @@ sladke, pecenie, lahke. Mäso/vegán/kuchyňa sa odvodia automaticky.
 Spustenie:  python3 build.py   → vytvorí data/recepty.json a data/suroviny.json
 """
 import json, re, sys, glob, os, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from priprava import priprava, rozpis_kroky
 
 # ---------------------------------------------------------------- suroviny
 KARTY = [
@@ -27,6 +29,10 @@ KARTY = [
  ("Mliečne a vajcia", ["vajcia","mlieko","maslo","smotana na varenie","smotana na šľahanie","kyslá smotana","crème fraîche",
    "biely jogurt","grécky jogurt","tvaroh","bryndza","tvrdý syr","parmezán","mozzarella","balkánsky syr",
    "niva","údený syr","cottage","mascarpone","ricotta","halloumi","kefír","syr na pizzu","tavený syr"]),
+ ("Bez laktózy", ["bezlaktózové mlieko","bezlaktózové maslo","bezlaktózová smotana na varenie","bezlaktózová smotana na šľahanie",
+   "bezlaktózová kyslá smotana","bezlaktózový jogurt","bezlaktózový grécky jogurt","bezlaktózový tvaroh","bezlaktózový syr",
+   "bezlaktózová mozzarella","bezlaktózový kefír","bezlaktózové mascarpone","rastlinné mlieko","rastlinná smotana na varenie",
+   "rastlinný jogurt","rastlinné maslo"]),
  ("Zelenina", ["zemiaky","cibuľa","červená cibuľa","cesnak","mrkva","petržlen","zeler","paradajky","cherry paradajky","paprika",
    "uhorka","cuketa","baklažán","brokolica","karfiol","biela kapusta","červená kapusta","kyslá kapusta","kel",
    "ružičkový kel","špenát","hlávkový šalát","rukola","ľadový šalát","pór","jarná cibuľka","šampiňóny","hríby",
@@ -53,6 +59,28 @@ KARTY = [
    "sušený cesnak","petržlenová vňať","pažítka","kôpor","mäta","čerstvý koriander","provensálske bylinky",
    "vanilkový cukor","vanilka","citrónová kôra"]),
 ]
+# bezlaktózové náhrady: surovina z receptu -> čím ju nahradiť (prvá sa ukáže v recepte)
+BEZLAKTOZY = {
+ "mlieko": ["bezlaktózové mlieko","rastlinné mlieko"],
+ "maslo": ["bezlaktózové maslo","rastlinné maslo"],
+ "smotana na varenie": ["bezlaktózová smotana na varenie","rastlinná smotana na varenie"],
+ "smotana na šľahanie": ["bezlaktózová smotana na šľahanie"],
+ "kyslá smotana": ["bezlaktózová kyslá smotana"],
+ "crème fraîche": ["bezlaktózová kyslá smotana"],
+ "biely jogurt": ["bezlaktózový jogurt","rastlinný jogurt"],
+ "grécky jogurt": ["bezlaktózový grécky jogurt","bezlaktózový jogurt"],
+ "tvaroh": ["bezlaktózový tvaroh"],
+ "cottage": ["bezlaktózový tvaroh"],
+ "ricotta": ["bezlaktózový tvaroh"],
+ "tvrdý syr": ["bezlaktózový syr"],
+ "údený syr": ["bezlaktózový syr"],
+ "tavený syr": ["bezlaktózový syr"],
+ "syr na pizzu": ["bezlaktózová mozzarella"],
+ "mozzarella": ["bezlaktózová mozzarella"],
+ "kefír": ["bezlaktózový kefír"],
+ "mascarpone": ["bezlaktózové mascarpone"],
+ "parmezán": ["parmezán (prirodzene takmer bez laktózy)"],
+}
 ZAKLAD = {"soľ","čierne korenie","olej","voda"}           # predpokladá sa v každej domácnosti
 
 # alergény a obmedzenia – kód: ingrediencie
@@ -144,6 +172,8 @@ def main():
             r["t"] = sorted(tg)
             krokmin = sum(x[1] for x in r["x"])
             if krokmin > r["c"] * 1.15 + 5: chyby.append(f"{kde}: kroky trvajú {krokmin} min, recept má {r['c']} min")
+            r["pr"] = priprava(r)
+            rozpis_kroky(r)
             recepty.append(r)
         with open(subor, encoding="utf-8") as fh:
             for i, line in enumerate(fh, 1):
@@ -190,7 +220,9 @@ def main():
     with open("data/recepty.json", "w", encoding="utf-8") as fh:
         json.dump(recepty, fh, ensure_ascii=False, separators=(",", ":"))
     with open("data/suroviny.json", "w", encoding="utf-8") as fh:
-        json.dump({"karty": KARTY, "zaklad": sorted(ZAKLAD)}, fh, ensure_ascii=False, separators=(",", ":"))
+        for k, v in BEZLAKTOZY.items():
+            if k not in K: sys.exit("Bez laktózy: neznáma surovina " + k)
+        json.dump({"karty": KARTY, "zaklad": sorted(ZAKLAD), "bezlaktozy": BEZLAKTOZY, "laktoza": sorted(alerg["L"])}, fh, ensure_ascii=False, separators=(",", ":"))
     # nová verzia offline vyrovnávacej pamäte, aby sa zmeny ukázali hneď
     import hashlib
     h = hashlib.md5(open("data/recepty.json","rb").read() + open("index.html","rb").read()).hexdigest()[:8]

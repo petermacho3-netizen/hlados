@@ -2,10 +2,13 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hladoš – čo dnes navariť</title>
 <meta name="description" content="Povedz, čo máš doma, koľko máš času a pre koľkých varíš. Hladoš ti ponúkne 10 receptov a prevedie ťa varením krok za krokom.">
-<meta name="theme-color" content="#d3312b">
+<meta name="theme-color" content="#f3f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101512" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hladoš">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,130 +17,219 @@
 <meta property="og:image" content="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Smaltovaný riad zo slovenskej kuchyne: biely smalt, kobaltový okraj, červený bodkovaný hrnček. */
+/* Hladoš – čistá kuchyňa: svetlé pozadie s nádychom bylín, bylinková zelená ako hlavná farba,
+   paradajková červená len pre časovač a upozornenia. Mobil najprv: obsah hore, akcie v spodnej lište. */
 :root{
-  --smalt:#f3f5f8;--plocha:#ffffff;--kobalt:#15295c;--tlmeny:#5b6884;--linka:#d5dbe7;
-  --bodka:#d3312b;--bodka-text:#ffffff;--vyber:#e4eaf7;--dobre:#1f7a4d;--pozor:#a35a00;
-  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
-  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#f3f5f1; --card:#ffffff; --ink:#17211b; --muted:#5f6d65; --line:#e2e7e2; --soft:#eaf0eb;
+  --brand:#1f6b4b; --brand-ink:#ffffff; --brand-soft:#e1efe6; --brand-line:#9cc9b0;
+  --hot:#e5533a; --hot-soft:#fde8e3; --warn:#9a5b00; --warn-soft:#fff3dc; --ok:#1f7a4d;
+  --shadow:0 1px 2px rgba(23,33,27,.06),0 6px 20px rgba(23,33,27,.06);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --smalt:#0e1730;--plocha:#172244;--kobalt:#eef1f8;--tlmeny:#a3aecb;--linka:#2c3a66;
-    --bodka:#e8534c;--vyber:#263565;--dobre:#5fcf97;--pozor:#f0b057;color-scheme:dark;
+    --bg:#101512; --card:#18201b; --ink:#edf3ef; --muted:#9db0a5; --line:#27322b; --soft:#1e2822;
+    --brand:#5cc98f; --brand-ink:#0b1a12; --brand-soft:#1d3327; --brand-line:#2f5c44;
+    --hot:#ff7b5f; --hot-soft:#3a1f19; --warn:#f2b25c; --warn-soft:#33270f; --ok:#5cc98f;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --smalt:#0e1730;--plocha:#172244;--kobalt:#eef1f8;--tlmeny:#a3aecb;--linka:#2c3a66;
-  --bodka:#e8534c;--vyber:#263565;--dobre:#5fcf97;--pozor:#f0b057;color-scheme:dark;
+  --bg:#101512; --card:#18201b; --ink:#edf3ef; --muted:#9db0a5; --line:#27322b; --soft:#1e2822;
+  --brand:#5cc98f; --brand-ink:#0b1a12; --brand-soft:#1d3327; --brand-line:#2f5c44;
+  --hot:#ff7b5f; --hot-soft:#3a1f19; --warn:#f2b25c; --warn-soft:#33270f; --ok:#5cc98f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--smalt);color:var(--kobalt);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--bodka);outline-offset:2px}
-.hlavicka{background-color:var(--bodka);background-image:radial-gradient(circle,#fff 0 7px,transparent 8px);background-size:44px 44px;background-position:10px 10px;border-bottom:6px solid #15295c}
-.hlavicka-vnutro{max-width:760px;margin:0 auto;padding:22px 16px;display:flex;align-items:center;gap:14px}
-.znacka{display:flex;align-items:center;gap:14px;background:var(--bodka);padding:8px 16px 8px 8px;border-radius:18px;border:0;text-align:left}
-.znacka img{width:54px;height:54px;flex:none}
-.znacka b{display:block;font-family:var(--display);font-weight:800;font-size:34px;line-height:1;color:#fff;letter-spacing:-.02em}
-.znacka span{display:block;color:#fff;font-size:14px;font-weight:600;margin-top:3px}
-main{max-width:760px;margin:0 auto;padding:22px 16px 40px;display:flex;flex-direction:column;gap:18px}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,6vw,42px)}
-h2{font-size:24px}
-h3{font-size:19px}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:10px}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,7.4vw,38px);letter-spacing:-.01em}
+h2{font-family:var(--display);font-weight:700;font-size:24px}
+h3{font-weight:800;font-size:18px}
 p{margin:0}
-.tlmeny{color:var(--tlmeny)}
-.maly{font-size:14.5px}
-.postup{display:flex;gap:6px}
-.postup i{flex:1;height:8px;border-radius:4px;background:var(--linka)}
-.postup i.hotovo{background:var(--kobalt)}
-.postup i.teraz{background:var(--bodka)}
-.krokinfo{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--tlmeny)}
-.karta{background:var(--plocha);border:2px solid var(--kobalt);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px}
-.cipy{display:flex;flex-wrap:wrap;gap:8px}
-.cip{border:2px solid var(--linka);background:var(--plocha);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15.5px;line-height:1.2}
-.cip:hover{border-color:var(--kobalt)}
-.cip[aria-pressed="true"]{background:var(--kobalt);border-color:var(--kobalt);color:var(--plocha)}
-.cip.velky{padding:12px 18px;font-size:17px}
-.zalozky{display:flex;flex-wrap:wrap;gap:6px}
-.zalozka{flex:none;border:2px solid var(--linka);border-bottom-width:4px;background:var(--plocha);border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;white-space:nowrap}
-.zalozka[aria-selected="true"]{border-color:var(--kobalt);background:var(--vyber)}
-.zalozka small{font-weight:700;color:var(--bodka);margin-left:4px;font-variant-numeric:tabular-nums}
-.riadok{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.pole{flex:1;min-width:180px;border:2px solid var(--linka);border-radius:12px;padding:10px 14px;background:var(--plocha)}
-.pole:focus{border-color:var(--kobalt);outline:none}
-.tl{border:2px solid var(--kobalt);background:var(--plocha);border-radius:12px;padding:11px 18px;font-weight:700}
-.tl:hover{background:var(--vyber)}
-.tl.hlavne{background:var(--bodka);border-color:var(--bodka);color:var(--bodka-text)}
-.tl.hlavne:hover{filter:brightness(.93)}
-.navig{display:flex;justify-content:space-between;gap:10px}
-.pocitadla{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.pocitadlo{border:2px solid var(--linka);border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pocitadlo .cislo{font-family:var(--display);font-size:38px;font-weight:800;min-width:1.4em;text-align:center;font-variant-numeric:tabular-nums}
-.kruh{width:44px;height:44px;border-radius:50%;border:2px solid var(--kobalt);background:var(--plocha);font-size:24px;font-weight:700;line-height:1}
-.kruh:hover{background:var(--vyber)}
-.prepinac{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
-.prepinac input{width:20px;height:20px;margin-top:2px;accent-color:var(--bodka)}
-.zhrnutie{display:flex;flex-wrap:wrap;gap:6px}
-.stitok{background:var(--vyber);border-radius:8px;padding:3px 9px;font-size:14px;font-weight:600}
-.stitok.dokup{background:transparent;border:1.5px dashed var(--pozor);color:var(--pozor)}
-.stitok.ok{background:transparent;border:1.5px solid var(--dobre);color:var(--dobre)}
-.recepty{display:flex;flex-direction:column;gap:12px;list-style:none;margin:0;padding:0}
-.recept{width:100%;text-align:left;background:var(--plocha);border:2px solid var(--kobalt);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
-.recept:hover{background:var(--vyber)}
-.recept .por{grid-row:1 / span 3;font-family:var(--display);font-weight:800;font-size:30px;color:var(--bodka);font-variant-numeric:tabular-nums;line-height:1}
-.recept h3{align-self:center}
-.recept p{font-size:15.5px}
-.oznam{border:2px dashed var(--linka);border-radius:12px;padding:10px 14px;font-size:15px}
-.krok-text{font-size:21px;line-height:1.45}
-.rada{border-left:6px solid var(--bodka);background:var(--vyber);border-radius:0 12px 12px 0;padding:10px 14px;font-size:16px}
-.rada b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--bodka)}
-.casovac{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:2px solid var(--linka);border-radius:14px;padding:12px 14px}
-.casovac .cas{font-family:var(--display);font-weight:800;font-size:40px;font-variant-numeric:tabular-nums;line-height:1}
-.casovac.zvoni{border-color:var(--bodka);background:var(--vyber)}
-.suroviny{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.suroviny label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--linka)}
-.suroviny input{width:20px;height:20px;margin-top:3px;accent-color:var(--dobre);flex:none}
-.suroviny .mn{font-weight:700;white-space:nowrap}
-.suroviny .treba{color:var(--pozor);font-size:13px;font-weight:700;margin-left:6px}
-footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--tlmeny);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
-@media (max-width:420px){.karta{padding:16px}.znacka b{font-size:28px}.krok-text{font-size:19px}}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+
+/* horná lišta */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);padding-top:env(safe-area-inset-top)}
+.top-in{max-width:680px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;min-height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo img{width:34px;height:34px;border-radius:9px}
+.top-step{margin-left:auto;font-size:14px;font-weight:700;color:var(--muted)}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:0 18px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .3s}
+.top .bar{max-width:644px;margin:0 auto 6px}
+
+main{max-width:680px;margin:0 auto;padding:18px 18px calc(120px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.lead{display:flex;flex-direction:column;gap:6px}
+
+/* spodná lišta s akciami */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.dock-in{max-width:644px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.btn{min-height:54px;border-radius:16px;padding:0 20px;font-weight:800;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--brand);color:var(--brand-ink);flex:1}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.btn.ghost.icon{width:54px;padding:0;flex:none}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45}
+.linkbtn{font-weight:700;color:var(--brand);font-size:15px;padding:6px 2px}
+
+/* dlaždice chutí */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;text-align:left;font-weight:700;font-size:16px;line-height:1.2;box-shadow:var(--shadow);position:relative;min-height:64px}
+.tile .em{font-size:28px;line-height:1;flex:none}
+.tile[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.tile[aria-pressed="true"]::after{content:"";position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* suroviny */
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:0 14px;min-height:52px;box-shadow:var(--shadow)}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:17px;min-width:0}
+.search svg{flex:none;color:var(--muted)}
+.cats{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px;padding:2px 18px 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;scroll-snap-align:start;border-radius:999px;padding:9px 15px;font-weight:700;font-size:15px;background:var(--card);border:1.5px solid var(--line);color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:7px}
+.cat[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cat b{font-size:12px;min-width:20px;height:20px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.group{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.group-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:12px;padding:9px 13px;font-weight:600;font-size:15.5px;background:var(--soft);border:1.5px solid transparent;line-height:1.2}
+.chip[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--ink)}
+.chip[aria-pressed="true"]::before{content:"✓ ";font-weight:800;color:var(--brand)}
+.note{font-size:14.5px;color:var(--muted)}
+.toggle{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);font-weight:600;font-size:15.5px}
+.toggle input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+
+/* čas, ľudia, náročnosť */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opt{background:var(--card);border:1.5px solid var(--line);border-radius:16px;min-height:64px;font-weight:800;font-size:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:8px 4px}
+.opt small{font-weight:600;font-size:12.5px;color:var(--muted);margin-top:3px}
+.opt[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.opt[aria-pressed="true"] small{color:inherit;opacity:.85}
+.stepper{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}
+.stepper .who{flex:1}
+.stepper .who b{display:block;font-size:18px}
+.stepper .num{font-family:var(--display);font-size:34px;font-weight:700;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.round{width:48px;height:48px;border-radius:50%;background:var(--soft);font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.round:active{background:var(--brand-soft)}
+.level{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;text-align:left;width:100%}
+.level[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.dots{display:flex;gap:4px;flex:none}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--brand)}
+.level b{display:block;font-size:17px}
+
+/* výsledky */
+.summary{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.notice{background:var(--warn-soft);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:14.5px}
+.cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.rcard{width:100%;text-align:left;background:var(--card);border-radius:20px;padding:14px;box-shadow:var(--shadow);display:grid;grid-template-columns:64px 1fr;gap:4px 14px;align-items:start;border:1.5px solid transparent}
+.rcard:active{border-color:var(--brand-line)}
+.thumb{grid-row:1 / span 3;width:64px;height:64px;border-radius:16px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:34px}
+.rcard h3{font-size:17.5px;line-height:1.25}
+.rcard p{font-size:14.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13.5px;font-weight:600;color:var(--muted);align-items:center;margin-top:4px}
+.meta .ok{color:var(--ok)}
+.meta .buy{color:var(--warn)}
+.ic{display:inline-flex;align-items:center;gap:4px}
+
+/* detail receptu */
+.hero{display:flex;flex-direction:column;gap:12px}
+.hero .thumb{width:72px;height:72px;font-size:40px;border-radius:20px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fact{background:var(--card);border-radius:16px;padding:10px;text-align:center;box-shadow:var(--shadow)}
+.fact b{display:block;font-size:16px}
+.fact span{font-size:12.5px;color:var(--muted);font-weight:600}
+.ing{list-style:none;margin:0;padding:0}
+.ing li+li{border-top:1px solid var(--line)}
+.ing label{display:flex;gap:12px;align-items:center;padding:11px 0;cursor:pointer}
+.ing input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.ing .amt{font-weight:800;min-width:76px;font-variant-numeric:tabular-nums}
+.ing .tag{margin-left:auto;font-size:12.5px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--warn-soft);color:var(--warn);white-space:nowrap}
+.ing .tag.soft{background:var(--soft);color:var(--muted)}
+
+/* varenie */
+.stephead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stepnum{font-weight:800;color:var(--brand);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.stepcard{background:var(--card);border-radius:24px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.steptext{font-size:22px;line-height:1.45;font-weight:500}
+.needs{display:flex;flex-wrap:wrap;gap:6px}
+.need{background:var(--soft);border-radius:10px;padding:5px 10px;font-size:14.5px;font-weight:600}
+.need b{font-weight:800}
+.tip{border-radius:16px;padding:12px 14px;font-size:15.5px;display:flex;gap:10px;align-items:flex-start}
+.tip .ti{font-size:20px;line-height:1.2;flex:none}
+.tip b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.tip.chef{background:var(--brand-soft)}
+.tip.chef b{color:var(--brand)}
+.tip.how{background:var(--soft)}
+.tip.how b{color:var(--muted)}
+.prep{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.prep li+li{border-top:1px solid var(--line)}
+.prep label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.prep input{width:22px;height:22px;margin-top:2px;accent-color:var(--brand);flex:none}
+.prep .what{font-weight:800}
+.prep .how{display:block;color:var(--muted);font-size:15.5px}
+.prep input:checked~span{opacity:.5;text-decoration:line-through}
+.timer{display:flex;align-items:center;gap:16px;background:var(--soft);border-radius:20px;padding:14px}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+.timer .tb{display:flex;flex-direction:column;gap:8px;flex:1}
+.timer.ring-done{background:var(--hot-soft)}
+.timer.ring-done .t{color:var(--hot)}
+.float{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));z-index:25;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+.float.done{background:var(--hot);color:#fff}
+.done-card{text-align:center;align-items:center}
+.done-card .big{font-size:56px}
+
+footer{max-width:680px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom));color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hlavicka">
-  <div class="hlavicka-vnutro">
-    <button class="znacka" id="domov" type="button" aria-label="Hladoš – začať odznova">
-      <img src="icon.svg" alt="" width="54" height="54">
-      <div><b>Hladoš</b><span>Povedz, čo máš doma. Poviem ti, čo navariť.</span></div>
-    </button>
+<header class="top">
+  <div class="top-in">
+    <button class="logo" id="domov" type="button" aria-label="Hladoš – začať odznova"><img src="icon.svg" alt="" width="34" height="34"><span>Hladoš</span></button>
+    <span class="top-step" id="topstep"></span>
   </div>
+  <div class="bar" id="topbar" hidden><i id="topbarfill"></i></div>
 </header>
-<main id="app"><p class="tlmeny">Načítavam recepty…</p></main>
-<footer><span>© 2026 Ing. Peter Macho · Hladoš</span><span id="pocet"></span></footer>
+<main id="app"><p class="muted">Načítavam recepty…</p></main>
+<footer id="pata"><span>© 2026 Ing. Peter Macho · Hladoš</span><span id="pocet"></span></footer>
+<div class="dock" id="dock" hidden><div class="dock-in" id="dockin"></div></div>
+<div id="floatwrap"></div>
 
 <script>
 "use strict";
 /* ---------- nastavenia ---------- */
-const CHUTE = [["Mäsité","maso"],["Hydina","hydina"],["Ryby a morské plody","ryba"],["Vegetariánske","veget"],["Vegánske","vegan"],
- ["Cestoviny","cestoviny"],["Ryža a obilniny","ryza"],["Polievka","polievka"],["Šalát","salat"],["Jednohrncové","jednohrnec"],
- ["Snack a rýchlovka","snack"],["Raňajky","ranajky"],["Sladké a dezert","sladke"],["Pečenie","pecenie"],["Tradičné slovenské","sk"],
- ["Talianske","it"],["Ázijské","azia"],["Mexické","mex"],["Niečo ľahké","lahke"],["Prekvap ma",""]];
+const CHUTE = [["Mäsité","maso","🥩"],["Hydina","hydina","🍗"],["Ryby a morské plody","ryba","🐟"],["Vegetariánske","veget","🥕"],["Vegánske","vegan","🌱"],
+ ["Cestoviny","cestoviny","🍝"],["Ryža a obilniny","ryza","🍚"],["Polievka","polievka","🍲"],["Šalát","salat","🥗"],["Jednohrncové","jednohrnec","🥘"],
+ ["Snack a rýchlovka","snack","🥪"],["Raňajky","ranajky","🍳"],["Sladké a dezert","sladke","🍰"],["Pečenie","pecenie","🥧"],["Tradičné slovenské","sk","🥔"],
+ ["Talianske","it","🍕"],["Ázijské","azia","🥢"],["Mexické","mex","🌮"],["Niečo ľahké","lahke","🍃"],["Prekvap ma","","🎲"]];
 const NAROCNOST = [[1,"Ľahká","Zvládne aj úplný začiatočník"],[2,"Stredná","Pár techník naraz, treba dávať pozor"],[3,"Ťažká","Výzva pre skúseného kuchára"]];
 const INTOL = [["Laktóza","L"],["Lepok","G"],["Diabetik","D"],["Vajcia","V"],["Orechy","O"],["Arašidy","A"],["Ryby","R"],["Morské plody","M"],
  ["Sója","S"],["Sezam","Z"],["Zeler","C"],["Horčica","H"],["Histamín","I"],["Bez bravčového","B"],["Bez alkoholu","K"]];
 const KROKY = ["Chuť","Suroviny","Čas","Hladné krky","Náročnosť","Intolerancie"];
 const NAR_TXT = ["","ľahká","stredná","ťažká"];
+const EMO_TAG = [["polievka","🍲"],["sladke","🍰"],["ranajky","🍳"],["salat","🥗"],["cestoviny","🍝"],["ryba","🐟"],["hydina","🍗"],["maso","🥩"],["ryza","🍚"],["pecenie","🥧"],["snack","🥪"],["vegan","🌱"],["veget","🥕"]];
+const STOP = new Set(["kyslá","biely","biela","tvrdý","hladká","polohrubá","hrubá","sladká","údená","štipľavá","čierne","červená","červené","krájané","sušené","sušený","mleté","celé","čerstvý","jarná","grécky","detská","olivový","kokosové","sójová","rybacia","balkánsky","práškový","vanilkový","nové","rímska","hovädzie","hovädzí","bravčové","bravčová","bravčový","kuracie","kuracia","morčacie","kačacie","jahňacie","teľacie","smotana"]);
 
-let DB=[], KARTY=[], ZAKLAD=new Set(), KORENINY=new Set();
-let S = {view:"wizard",step:0,chut:[],sur:[],karta:0,dokupit:true,cas:45,dosp:2,deti:0,nar:1,intol:[],
-         vysledky:[],strana:0,oznam:"",recept:null,krok:-1,mam:[]};
-let T={krok:null,koniec:0,zvoni:false}, tik=null, audio=null, zamok=null, hlas=null;
+let DB=[], KARTY=[], ZAKLAD=new Set(), KORENINY=new Set(), SUB={}, LAKTOZA=new Set(), VSETKY=[];
+let S = {view:"wizard",step:0,chut:[],sur:[],karta:0,hladaj:"",dokupit:true,cas:45,dosp:2,deti:0,nar:1,intol:[],
+         vysledky:[],strana:0,oznam:"",recept:null,krok:-1,mam:[],hotovo:[]};
+let T={krok:null,koniec:0,celkom:0,zvoni:false,pauza:0}, tik=null, audio=null, zamok=null, hlas=null;
 
 try{const u=JSON.parse(localStorage.getItem("hlados")||"null");if(u)Object.assign(S,{sur:u.sur||[],intol:u.intol||[],dosp:u.dosp??2,deti:u.deti??0});}catch(e){}
 function uloz(){try{localStorage.setItem("hlados",JSON.stringify({sur:S.sur,intol:S.intol,dosp:S.dosp,deti:S.deti}));}catch(e){}}
@@ -150,40 +242,60 @@ function h(tag,attrs,...deti){
     if(k==="class")el.className=v;
     else if(k.startsWith("on"))el.addEventListener(k.slice(2),v);
     else if(k==="text")el.textContent=v;
+    else if(k==="html")el.innerHTML=v;
     else el.setAttribute(k,v===true?"":v);}
   for(const d of deti.flat()){if(d==null||d===false)continue;el.append(d.nodeType?d:document.createTextNode(String(d)));}
   return el;
 }
+const bezL=()=>S.intol.includes("L");
+const nazov=n=>bezL()&&SUB[n]?SUB[n][0]:n;
+const mamSur=(mam,n)=>mam.has(n)||(SUB[n]||[]).some(x=>mam.has(x));
 const prepni=(pole,x)=>{const i=pole.indexOf(x);i<0?pole.push(x):pole.splice(i,1);};
 const casText=m=>m<60?m+" min":(Math.floor(m/60)+" h"+(m%60?" "+(m%60)+" min":""));
 const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 const porcie=()=>Math.max(0.5,S.dosp+S.deti*0.5);
-function zlomok(x){const c=Math.floor(x),z=x-c;const zs=z>0.6?"¾":z>0.4?"½":z>0.15?"¼":"";if(z>0.875)return String(c+1);return (c?String(c):"")+(zs||(c?"":"¼"));}
+const emo=r=>{for(const [t,e] of EMO_TAG)if(r.t.includes(t))return e;return "🍽️";};
+const ICO={
+  time:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  search:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  speak:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>'
+};
+const ic=(k)=>h("span",{class:"ic",html:ICO[k]});
+function dots(n){return h("span",{class:"dots","aria-label":"náročnosť "+NAR_TXT[n]},[1,2,3].map(i=>h("i",{class:i<=n?"on":""})));}
+function zlomok(x){const c=Math.floor(x),z=x-c;if(z>0.875)return String(c+1);const zs=z>0.6?"¾":z>0.4?"½":z>0.15?"¼":"";return (c?String(c):"")+(zs||(c?"":"¼"));}
 function mnozstvo(s,f){
   const [m,j]=s; if(m==null)return "podľa chuti";
-  let x=m*f, out;
+  let x=m*f;
   if(j==="g"||j==="ml"){
-    if(x>=1000&&j==="g"){out=(Math.round(x/50)*50/1000).toLocaleString("sk")+" kg";return out;}
-    if(x>=1000&&j==="ml"){out=(Math.round(x/50)*50/1000).toLocaleString("sk")+" l";return out;}
+    if(x>=1000)return (Math.round(x/50)*50/1000).toLocaleString("sk")+(j==="g"?" kg":" l");
     x=x>=200?Math.round(x/10)*10:x>=50?Math.round(x/5)*5:Math.max(1,Math.round(x));return x+" "+j;
   }
-  if(j==="kg"||j==="l"){if(x<1){return Math.round(x*1000/10)*10+" "+(j==="kg"?"g":"ml");}return (Math.round(x*10)/10).toLocaleString("sk")+" "+j;}
+  if(j==="kg"||j==="l"){if(x<1)return Math.round(x*100)*10+" "+(j==="kg"?"g":"ml");return (Math.round(x*10)/10).toLocaleString("sk")+" "+j;}
   if(j==="strúčik"||j==="strúčiky"){x=Math.max(1,Math.round(x));return x+" "+(x===1?"strúčik":x<5?"strúčiky":"strúčikov");}
   if(j==="štipka")return x<=1.5?"štipka":Math.round(x)+" štipky";
-  const t=zlomok(x);
-  return t+(j&&j!=="ks"?" "+j:" ks");
+  return zlomok(x)+(j&&j!=="ks"?" "+j:" ks");
 }
+function kmene(n){
+  const w=n.toLowerCase().replace(/\(.*\)/,"").split(/\s+/).filter(x=>x.length>=3&&!STOP.has(x));
+  const out=w.map(x=>x.slice(0,Math.max(3,x.length-2)));
+  if(/kurac|bravč|hovädz|morč|jahňa|teľa|krkov|panen|karé|plieck|bôčik|steak/.test(n))out.push("mäs");
+  if(/losos|tresk|pstruh|kapor|rybie/.test(n))out.push("ryb");
+  return out;
+}
+
 /* ---------- vyhľadávanie ---------- */
 function hladaj(){
   const mam=new Set(S.sur), zakaz=new Set(S.intol), tagy=S.chut.filter(Boolean);
   const maSur=mam.size>0, lim=S.dokupit?3:0;
   let seed=Date.now()%100000; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
   const vyhod=DB.map(r=>{
-    for(const c of r.a) if(zakaz.has(c)) return null;
+    for(const c of r.a){ if(c==="L"&&zakaz.has("L")){ if(r.s.some(s=>LAKTOZA.has(s[2])&&!SUB[s[2]])) return null; continue; } if(zakaz.has(c)) return null; }
     const hlavne=r.s.filter(s=>!ZAKLAD.has(s[2])&&!KORENINY.has(s[2]));
     const kor=r.s.filter(s=>KORENINY.has(s[2])&&!ZAKLAD.has(s[2]));
-    const chyba=maSur?hlavne.filter(s=>!mam.has(s[2])).map(s=>s[2]):[];
-    const chybaKor=maSur?kor.filter(s=>!mam.has(s[2])).length:0;
+    const chyba=maSur?hlavne.filter(s=>!mamSur(mam,s[2])).map(s=>nazov(s[2])):[];
+    const chybaKor=maSur?kor.filter(s=>!mamSur(mam,s[2])).length:0;
     const zhoda=tagy.filter(t=>r.t.includes(t)).length;
     let sk=0;
     if(maSur) sk+=60*(hlavne.length-chyba.length)/Math.max(1,hlavne.length)-12*chyba.length-2*chybaKor;
@@ -199,34 +311,34 @@ function hladaj(){
     v=>v.r.c<=S.cas+30&&v.r.q<=S.nar&&(!tagy.length||v.zhoda>0),
     v=>v.r.c<=S.cas+30&&(!tagy.length||v.zhoda>0),
     v=>true];
-  const vysl=[], uz=new Set(); let tier=0;
+  const vysl=[], uz=new Set();
   for(let i=0;i<tiery.length;i++){
     const nove=vyhod.filter(v=>!uz.has(v.r.id)&&tiery[i](v)).sort((a,b)=>b.sk-a.sk);
-    if(nove.length&&vysl.length<10&&i>0)tier=Math.max(tier,i);
     for(const v of nove){vysl.push(v);uz.add(v.r.id);}
-    if(i===0&&vysl.length>=30)break;
-    if(vysl.length>=30&&i>=1)break;
+    if(vysl.length>=30)break;
   }
   S.vysledky=vysl.map(v=>({id:v.r.id,chyba:v.chyba}));S.strana=0;
   const presne=vyhod.filter(tiery[0]).length;
-  S.oznam=!vysl.length?"Pre tieto obmedzenia som nenašiel žiadny recept. Skús uvoľniť niektorú intoleranciu alebo chuť.":
-    presne<10?(presne?"Presne podľa zadania som našiel "+presne+(presne===1?" recept":presne<5?" recepty":" receptov")+", ďalšie sú najbližšie podobné – môžu chcieť viac času, náročnosti alebo dokúpenia.":
-      "Presne podľa zadania nemám žiadny recept, tu sú najbližšie podobné. Pozri, čo treba dokúpiť alebo koľko trvajú."):"";
-  S.view="list";render();window.scrollTo(0,0);
+  S.oznam=!vysl.length?"Pre tieto obmedzenia nemám žiadny recept. Skús uvoľniť niektorú intoleranciu alebo chuť.":
+    presne<10?(presne?"Presne podľa zadania mám "+presne+(presne===1?" recept":presne<5?" recepty":" receptov")+". Ďalšie sú najbližšie podobné – môžu trvať dlhšie, byť náročnejšie alebo chcieť viac dokúpiť.":
+      "Presne podľa zadania nemám žiadny recept. Tu sú najbližšie podobné – pozri, čo treba dokúpiť alebo koľko trvajú."):"";
+  ist("list");
 }
 
 /* ---------- časovač, hlas, displej ---------- */
-function pipni(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const t=audio.currentTime;[0,.35,.7,1.05].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.25,t+d);g.gain.exponentialRampToValueAtTime(.001,t+d+.3);o.start(t+d);o.stop(t+d+.3);});}catch(e){}
+function zvuk(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const t=audio.currentTime;[0,.35,.7,1.05,1.4].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.25,t+d);g.gain.exponentialRampToValueAtTime(.001,t+d+.3);o.start(t+d);o.stop(t+d+.3);});}catch(e){}
   try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300]);}catch(e){}}
 function spustiCasovac(krok,min){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume&&audio.resume();}catch(e){}
-  T={krok,koniec:Date.now()+min*60000,zvoni:false};clearInterval(tik);tik=setInterval(tikni,500);render();}
-function zastavCasovac(){clearInterval(tik);tik=null;T={krok:null,koniec:0,zvoni:false};}
+  T={krok,koniec:Date.now()+min*60000,celkom:min*60,zvoni:false,pauza:0};clearInterval(tik);tik=setInterval(tikni,500);render();}
+function pauzaCasovac(){if(T.pauza){T.koniec=Date.now()+T.pauza*1000;T.pauza=0;tik=setInterval(tikni,500);}else{T.pauza=zostava();clearInterval(tik);tik=null;}render();}
+function zastavCasovac(){clearInterval(tik);tik=null;T={krok:null,koniec:0,celkom:0,zvoni:false,pauza:0};document.title="Hladoš – čo dnes navariť";}
+const zostava=()=>T.pauza||Math.max(0,Math.round((T.koniec-Date.now())/1000));
 function tikni(){
-  const zost=Math.max(0,Math.round((T.koniec-Date.now())/1000));
-  const el=document.getElementById("cas");if(el)el.textContent=mmss(zost);
-  const li=document.getElementById("lista");if(li)li.textContent="Časovač kroku "+(T.krok+1)+": "+mmss(zost);
-  document.title=(zost?mmss(zost)+" · ":"Hotovo! · ")+"Hladoš";
-  if(zost===0&&!T.zvoni){T.zvoni=true;clearInterval(tik);tik=null;pipni();render();}
+  const z=zostava();
+  document.querySelectorAll("[data-cas]").forEach(e=>e.textContent=mmss(z));
+  const kr=document.getElementById("ringfill");if(kr&&T.celkom)kr.style.strokeDashoffset=String(289*(1-z/T.celkom));
+  document.title=(z?mmss(z)+" · ":"Hotovo! · ")+"Hladoš";
+  if(z===0&&!T.zvoni){T.zvoni=true;clearInterval(tik);tik=null;zvuk();render();}
 }
 function najdiHlas(){try{const v=speechSynthesis.getVoices();hlas=v.find(x=>/^sk/i.test(x.lang))||null;}catch(e){hlas=null;}}
 if("speechSynthesis" in window){najdiHlas();speechSynthesis.onvoiceschanged=()=>{const bol=!!hlas;najdiHlas();if(!bol&&hlas&&S.view==="cook")render();};}
@@ -235,150 +347,185 @@ async function drzDisplej(zap){try{if(zap&&!zamok&&navigator.wakeLock){zamok=awa
   if(!zap&&zamok){await zamok.release();zamok=null;}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S.view==="cook")drzDisplej(true);});
 
-/* ---------- obrazovky ---------- */
+/* ---------- navigácia ---------- */
+function ist(view){S.view=view;render();window.scrollTo(0,0);}
+function dock(...items){const d=document.getElementById("dock");const i=document.getElementById("dockin");i.replaceChildren(...items.filter(Boolean));d.hidden=!items.filter(Boolean).length;}
+function back(fn){return h("button",{type:"button",class:"btn ghost icon","aria-label":"Späť",onclick:fn,html:ICO.back});}
+function setTop(text,podiel){document.getElementById("topstep").textContent=text||"";const b=document.getElementById("topbar");b.hidden=podiel==null;if(podiel!=null)document.getElementById("topbarfill").style.width=Math.round(podiel*100)+"%";}
+
+/* ---------- sprievodca ---------- */
 function vWizard(){
-  const k=S.step,telo=[];
+  const k=S.step,out=[];
+  setTop("Krok "+(k+1)+" z 6",(k+1)/6);
   if(k===0){
-    telo.push(h("h1",{text:"Na čo máš chuť?"}),h("p",{class:"tlmeny",text:"Vyber jedno alebo viac. Ak ti je to jedno, klikni Prekvap ma."}),
-      h("div",{class:"cipy"},CHUTE.map(([n,t])=>h("button",{type:"button",class:"cip velky","aria-pressed":String(t?S.chut.includes(t):!S.chut.length),
-        onclick:()=>{if(!t)S.chut=[];else prepni(S.chut,t);render();}},n))));
+    out.push(h("div",{class:"lead"},h("h1",{text:"Na čo máš chuť?"}),h("p",{class:"muted",text:"Vyber jedno alebo viac. Ak ti je to jedno, daj Prekvap ma."})),
+      h("div",{class:"tiles"},CHUTE.map(([n,t,e])=>h("button",{type:"button",class:"tile","aria-pressed":String(t?S.chut.includes(t):!S.chut.length),
+        onclick:()=>{if(!t)S.chut=[];else prepni(S.chut,t);render();}},h("span",{class:"em","aria-hidden":"true",text:e}),h("span",{text:n})))));
   }
   if(k===1){
-    const [nazov,zoznam]=KARTY[S.karta];
-    telo.push(h("h1",{text:"Čo máš v chladničke a špajzi?"}),h("p",{class:"tlmeny",text:"Zaklikni, čo máš doma. Soľ, korenie, olej a vodu rátam vždy. Výber si zapamätám aj nabudúce."}),
-      h("div",{class:"zalozky",role:"tablist"},KARTY.map(([n,z],i)=>{const p=z.filter(x=>S.sur.includes(x)).length;
-        return h("button",{type:"button",class:"zalozka",role:"tab","aria-selected":String(i===S.karta),onclick:()=>{S.karta=i;render();}},n,p?h("small",{text:p}):null);})),
-      h("div",{class:"cipy",role:"tabpanel","aria-label":nazov},zoznam.filter(x=>!ZAKLAD.has(x)).map(x=>h("button",{type:"button",class:"cip","aria-pressed":String(S.sur.includes(x)),onclick:()=>{prepni(S.sur,x);uloz();render();}},x))),
-      h("div",{class:"riadok"},h("button",{type:"button",class:"cip",onclick:()=>{zoznam.forEach(x=>{if(!S.sur.includes(x)&&!ZAKLAD.has(x))S.sur.push(x);});uloz();render();}},"Označiť celú kartu"),
-        h("button",{type:"button",class:"cip",onclick:()=>{S.sur=S.sur.filter(x=>!zoznam.includes(x));uloz();render();}},"Zrušiť kartu")),
-      h("label",{class:"prepinac"},h("input",{type:"checkbox",id:"dokupit",checked:S.dokupit,onchange:e=>{S.dokupit=e.target.checked;}}),h("span",{text:"Pár vecí môžem dokúpiť (najviac 3 suroviny)"})),
-      h("div",{class:"riadok"},h("span",{class:"tlmeny maly",text:S.sur.length?"Vybrané: "+S.sur.length:"Nič nevybrané – ponúknem recepty pre bežne zásobenú domácnosť."}),
-        S.sur.length?h("button",{type:"button",class:"cip",onclick:()=>{S.sur=[];uloz();render();}},"Vymazať všetko"):null));
+    const q=S.hladaj.trim().toLowerCase();
+    out.push(h("div",{class:"lead"},h("h1",{text:"Čo máš doma?"}),h("p",{class:"muted",text:"Zaklikni, čo máš v chladničke a v špajzi. Soľ, korenie, olej a vodu rátam vždy."})),
+      h("label",{class:"search"},h("span",{html:ICO.search}),h("input",{id:"hladaj",type:"search",placeholder:"Hľadaj surovinu, napr. syr",value:S.hladaj,autocomplete:"off",
+        oninput:e=>{S.hladaj=e.target.value;render();const i=document.getElementById("hladaj");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}}})));
+    if(q){
+      const najdene=VSETKY.filter(x=>x.toLowerCase().includes(q));
+      out.push(h("section",{class:"group"},h("div",{class:"group-h"},h("h3",{text:"Výsledky hľadania"}),h("button",{type:"button",class:"linkbtn",onclick:()=>{S.hladaj="";render();}},"Zrušiť")),
+        najdene.length?h("div",{class:"chips"},najdene.map(x=>chipSur(x))):h("p",{class:"note",text:"Takú surovinu v zozname nemám. Skús iný názov."})));
+    }else{
+      const [nazovKarty,zoznam]=KARTY[S.karta];
+      out.push(h("div",{class:"cats",role:"tablist"},KARTY.map(([n,z],i)=>{const p=z.filter(x=>S.sur.includes(x)).length;
+          return h("button",{type:"button",class:"cat",role:"tab","aria-selected":String(i===S.karta),onclick:e=>{S.karta=i;render();document.querySelectorAll(".cat")[i]?.scrollIntoView({inline:"center",block:"nearest"});}},n,p?h("b",{text:p}):null);})),
+        h("section",{class:"group",role:"tabpanel"},
+          h("div",{class:"group-h"},h("h3",{text:nazovKarty}),
+            h("button",{type:"button",class:"linkbtn",onclick:()=>{const vsetky=zoznam.every(x=>ZAKLAD.has(x)||S.sur.includes(x));
+              if(vsetky)S.sur=S.sur.filter(x=>!zoznam.includes(x));else zoznam.forEach(x=>{if(!S.sur.includes(x)&&!ZAKLAD.has(x))S.sur.push(x);});uloz();render();}},
+              zoznam.every(x=>ZAKLAD.has(x)||S.sur.includes(x))?"Zrušiť všetko":"Označiť všetko")),
+          nazovKarty==="Bez laktózy"?h("p",{class:"note",text:"Bezlaktózové a rastlinné výrobky. Recepty s mliekom, smotanou či syrom ti s nimi ponúknem aj pri intolerancii na laktózu."}):null,
+          h("div",{class:"chips"},zoznam.filter(x=>!ZAKLAD.has(x)).map(x=>chipSur(x)))));
+    }
+    out.push(h("label",{class:"toggle"},h("input",{type:"checkbox",id:"dokupit",checked:S.dokupit,onchange:e=>{S.dokupit=e.target.checked;}}),h("span",{text:"Pár vecí môžem dokúpiť (najviac 3)"})),
+      h("p",{class:"note"},S.sur.length?["Vybrané: ",h("b",{text:String(S.sur.length)})," · ",h("button",{type:"button",class:"linkbtn",onclick:()=>{S.sur=[];uloz();render();}},"Vymazať výber")]:"Nič nevybrané – ponúknem recepty pre bežne zásobenú domácnosť."));
   }
   if(k===2){
-    telo.push(h("h1",{text:"Koľko máš času?"}),h("p",{class:"tlmeny",text:"Počítam prípravu aj varenie dokopy."}),
-      h("div",{class:"cipy"},[15,30,45,60,75,90,105,120].map(m=>h("button",{type:"button",class:"cip velky","aria-pressed":String(S.cas===m),onclick:()=>{S.cas=m;render();}},casText(m)))),
-      S.cas===120?h("p",{class:"maly tlmeny",text:"Pri 2 hodinách ponúknem aj jedlá, ktoré sa dlho pečú alebo dusia."}):null);
+    out.push(h("div",{class:"lead"},h("h1",{text:"Koľko máš času?"}),h("p",{class:"muted",text:"Príprava aj varenie dokopy."})),
+      h("div",{class:"grid4"},[15,30,45,60,75,90,105,120].map(m=>h("button",{type:"button",class:"opt","aria-pressed":String(S.cas===m),onclick:()=>{S.cas=m;render();}},
+        m<60?String(m):m%60?Math.floor(m/60)+":"+String(m%60).padStart(2,"0"):String(m/60),h("small",{text:m<60?"minút":m%60?"hod.":m===60?"hodina":"hodiny"})))));
   }
   if(k===3){
-    const poc=(popis,kluc)=>h("div",{class:"pocitadlo"},h("b",{text:popis}),h("div",{class:"riadok"},
-      h("button",{type:"button",class:"kruh","aria-label":"Menej – "+popis,onclick:()=>{S[kluc]=Math.max(0,S[kluc]-1);if(S.dosp+S.deti<1)S.dosp=1;uloz();render();}},"−"),
-      h("span",{class:"cislo",text:S[kluc]}),
-      h("button",{type:"button",class:"kruh","aria-label":"Viac – "+popis,onclick:()=>{S[kluc]=Math.min(20,S[kluc]+1);uloz();render();}},"+")));
-    telo.push(h("h1",{text:"Koľko hladných krkov nakŕmiš?"}),h("p",{class:"tlmeny",text:"Množstvá v recepte prepočítam. Dieťa rátam ako polovičnú porciu."}),
-      h("div",{class:"pocitadla"},poc("Dospelí","dosp"),poc("Deti","deti")));
+    const poc=(popis,pod,kluc)=>h("div",{class:"stepper"},h("div",{class:"who"},h("b",{text:popis}),h("span",{class:"muted small",text:pod})),
+      h("button",{type:"button",class:"round","aria-label":"Menej – "+popis,onclick:()=>{S[kluc]=Math.max(0,S[kluc]-1);if(S.dosp+S.deti<1)S.dosp=1;uloz();render();}},"−"),
+      h("span",{class:"num",text:S[kluc]}),
+      h("button",{type:"button",class:"round","aria-label":"Viac – "+popis,onclick:()=>{S[kluc]=Math.min(20,S[kluc]+1);uloz();render();}},"+"));
+    out.push(h("div",{class:"lead"},h("h1",{text:"Koľko hladných krkov?"}),h("p",{class:"muted",text:"Množstvá v recepte prepočítam."})),
+      poc("Dospelí","celá porcia","dosp"),poc("Deti","polovičná porcia","deti"));
   }
   if(k===4){
-    telo.push(h("h1",{text:"Aké náročné to môže byť?"}),
-      h("div",{class:"cipy"},NAROCNOST.map(([id,n])=>h("button",{type:"button",class:"cip velky","aria-pressed":String(S.nar===id),onclick:()=>{S.nar=id;render();}},n))),
-      h("p",{class:"tlmeny",text:NAROCNOST[S.nar-1][2]+(S.nar>1?". Ponúknem aj jednoduchšie recepty.":".")}));
+    out.push(h("div",{class:"lead"},h("h1",{text:"Aké náročné?"}),h("p",{class:"muted",text:"Pri strednej a ťažkej ponúknem aj jednoduchšie recepty."})),
+      ...NAROCNOST.map(([id,n,p])=>h("button",{type:"button",class:"level","aria-pressed":String(S.nar===id),onclick:()=>{S.nar=id;render();}},dots(id),h("span",null,h("b",{text:n}),h("span",{class:"muted small",text:p})))));
   }
   if(k===5){
-    telo.push(h("h1",{text:"Musím sa niečomu vyhnúť?"}),h("p",{class:"tlmeny",text:"Intolerancie, alergie a obmedzenia všetkých stravníkov. Ak žiadne nie sú, rovno hľadaj."}),
-      h("div",{class:"cipy"},INTOL.map(([n,c])=>h("button",{type:"button",class:"cip velky","aria-pressed":String(S.intol.includes(c)),onclick:()=>{prepni(S.intol,c);uloz();render();}},n))),
-      S.intol.length?h("p",{class:"maly tlmeny",text:"Recepty s týmito surovinami vynechám. Pri alergii si aj tak skontroluj zloženie na obale kupovaných vecí (bujón, vegeta, údeniny, omáčky)."+(S.intol.includes("D")?" Pri cukrovke sleduj aj prílohy – zemiaky, ryžu a cestoviny.":"")}):null);
+    out.push(h("div",{class:"lead"},h("h1",{text:"Musím sa niečomu vyhnúť?"}),h("p",{class:"muted",text:"Intolerancie a obmedzenia všetkých, čo budú jesť. Ak žiadne nie sú, rovno hľadaj."})),
+      h("section",{class:"group"},h("div",{class:"chips"},INTOL.map(([n,c])=>h("button",{type:"button",class:"chip","aria-pressed":String(S.intol.includes(c)),onclick:()=>{prepni(S.intol,c);uloz();render();}},n)))),
+      S.intol.includes("L")?h("p",{class:"note",text:"Pri laktóze ponúknem aj jedlá s mliekom, smotanou, maslom či syrom – v recepte budú rovno ich bezlaktózové verzie. Vynechám len bryndzu, nivu, balkánsky syr a halloumi."}):null,
+      S.intol.length?h("p",{class:"note",text:"Pri alergii si vždy skontroluj aj zloženie na obale kupovaných vecí (bujón, vegeta, údeniny, omáčky)."+(S.intol.includes("D")?" Pri cukrovke sleduj aj prílohy – zemiaky, ryžu a cestoviny.":"")}):null);
   }
-  return [
-    h("div",{class:"krokinfo",text:"Krok "+(k+1)+" zo 6 · "+KROKY[k]}),
-    h("div",{class:"postup","aria-hidden":"true"},KROKY.map((_,i)=>h("i",{class:i<k?"hotovo":i===k?"teraz":""}))),
-    h("section",{class:"karta"},telo),
-    h("div",{class:"navig"},
-      k>0?h("button",{type:"button",class:"tl",onclick:()=>{S.step--;render();}},"Späť"):h("span"),
-      k<5?h("button",{type:"button",class:"tl hlavne",onclick:()=>{S.step++;render();window.scrollTo(0,0);}},"Ďalej")
-         :h("button",{type:"button",class:"tl hlavne",onclick:hladaj},"Nájdi mi 10 receptov"))
-  ];
+  dock(k>0?back(()=>{S.step--;render();window.scrollTo(0,0);}):null,
+    k<5?h("button",{type:"button",class:"btn primary",onclick:()=>{S.step++;S.hladaj="";render();window.scrollTo(0,0);}},k===0&&!S.chut.length?"Hocičo, ďalej":"Ďalej")
+       :h("button",{type:"button",class:"btn primary",onclick:hladaj},"Nájdi mi 10 receptov"));
+  return out;
 }
-function zhrnutie(){
-  const ch=S.chut.map(t=>(CHUTE.find(c=>c[1]===t)||[t])[0]);
-  return h("div",{class:"zhrnutie"},[ch.length?ch.join(", "):"čokoľvek",S.sur.length?S.sur.length+" surovín":"bežná domácnosť","do "+casText(S.cas),
-    S.dosp+" dosp. + "+S.deti+" detí","max. "+NAR_TXT[S.nar],...S.intol.map(c=>"bez: "+INTOL.find(i=>i[1]===c)[0].replace("Bez ",""))].map(t=>h("span",{class:"stitok",text:t})));
-}
+function chipSur(x){return h("button",{type:"button",class:"chip","aria-pressed":String(S.sur.includes(x)),onclick:()=>{prepni(S.sur,x);uloz();render();}},x);}
+
+/* ---------- výsledky ---------- */
 function vList(){
+  setTop("Recepty",null);
   const od=S.strana*10, kus=S.vysledky.slice(od,od+10);
-  return [
-    h("h1",{text:"Vyber si, čo dnes navaríš"}),
-    zhrnutie(),
-    S.oznam?h("p",{class:"oznam",text:S.oznam}):null,
-    h("ol",{class:"recepty"},kus.map((v,i)=>{const r=DB[v.id];return h("li",null,h("button",{type:"button",class:"recept",onclick:()=>otvor(v)},
-      h("span",{class:"por",text:String(od+i+1).padStart(2,"0")}),
+  const ch=S.chut.map(t=>(CHUTE.find(c=>c[1]===t)||[t])[0]);
+  const out=[h("div",{class:"lead"},h("h1",{text:"Čo dnes navaríš?"}),
+      h("div",{class:"summary"},[ch.length?ch.join(", "):"čokoľvek",S.sur.length?S.sur.length+" surovín":"bežná domácnosť","do "+casText(S.cas),
+        S.dosp+" dosp."+(S.deti?" + "+S.deti+" deti":""),"max. "+NAR_TXT[S.nar],...S.intol.map(c=>"bez: "+INTOL.find(i=>i[1]===c)[0].replace("Bez ","").toLowerCase())].map(t=>h("span",{class:"pill",text:t})))),
+    S.oznam?h("p",{class:"notice",text:S.oznam}):null,
+    h("ol",{class:"cards"},kus.map(v=>{const r=DB[v.id];return h("li",null,h("button",{type:"button",class:"rcard",onclick:()=>otvor(v)},
+      h("span",{class:"thumb","aria-hidden":"true",text:emo(r)}),
       h("h3",{text:r.n}),
       h("p",{text:r.d}),
-      h("div",{class:"zhrnutie"},
-        h("span",{class:"stitok",text:r.o}),
-        h("span",{class:"stitok",text:casText(r.c)}),
-        h("span",{class:"stitok",text:NAR_TXT[r.q]}),
-        S.sur.length?(v.chyba.length?h("span",{class:"stitok dokup",text:"dokúpiť: "+v.chyba.join(", ")}):h("span",{class:"stitok ok",text:"všetko máš doma"})):null)));})),
-    h("div",{class:"navig"},
-      h("button",{type:"button",class:"tl",onclick:()=>{S.view="wizard";render();window.scrollTo(0,0);}},"Upraviť zadanie"),
-      S.vysledky.length>od+10?h("button",{type:"button",class:"tl",onclick:()=>{S.strana++;render();window.scrollTo(0,0);}},"Ďalších 10 receptov")
-        :(S.strana?h("button",{type:"button",class:"tl",onclick:()=>{S.strana=0;render();window.scrollTo(0,0);}},"Späť na začiatok"):null))
-  ];
+      h("div",{class:"meta"},h("span",{class:"ic"},ic("time"),casText(r.c)),h("span",{class:"ic"},dots(r.q)),h("span",{class:"ic"},ic("pin"),r.o),
+        S.sur.length?(v.chyba.length?h("span",{class:"buy",text:"dokúpiť: "+v.chyba.join(", ")}):h("span",{class:"ok",text:"✓ všetko máš doma"})):null)));}))];
+  if(S.vysledky.length>od+10)out.push(h("button",{type:"button",class:"btn ghost wide",onclick:()=>{S.strana++;render();window.scrollTo(0,0);}},"Ukáž ďalších 10"));
+  else if(S.strana)out.push(h("button",{type:"button",class:"btn ghost wide",onclick:()=>{S.strana=0;render();window.scrollTo(0,0);}},"Späť na prvých 10"));
+  dock(h("button",{type:"button",class:"btn ghost wide",onclick:()=>{S.step=0;ist("wizard");}},"Upraviť zadanie"));
+  return out;
 }
+
+/* ---------- recept a varenie ---------- */
+function kroky(R){const out=[];if(R.pr&&R.pr.length)out.push({prep:true});R.x.forEach(x=>out.push({t:x[0],m:x[1]||0,rada:x[2]||"",ako:x[3]||""}));return out;}
 function otvor(v){
   const r=DB[v.id];zastavCasovac();
-  S.recept=v.id;S.krok=-1;S.view="cook";
-  const mam=new Set(S.sur);S.mam=r.s.map(s=>ZAKLAD.has(s[2])||mam.has(s[2]));
-  drzDisplej(true);render();window.scrollTo(0,0);
+  S.recept=v.id;S.krok=-1;S.hotovo=[];
+  const mam=new Set(S.sur);S.mam=r.s.map(s=>ZAKLAD.has(s[2])||mamSur(mam,s[2]));
+  ist("cook");
+}
+function vDetail(R,f){
+  const mam=new Set(S.sur), n=kroky(R).length;
+  const por=[S.dosp?S.dosp+(S.dosp===1?" dospelý":S.dosp<5?" dospelí":" dospelých"):"",S.deti?S.deti+(S.deti===1?" dieťa":S.deti<5?" deti":" detí"):""].filter(Boolean).join(" + ");
+  setTop("Recept",null);
+  dock(back(()=>{zastavCasovac();drzDisplej(false);ist("list");}),h("button",{type:"button",class:"btn primary",onclick:()=>{S.krok=0;drzDisplej(true);render();window.scrollTo(0,0);}},"Začať variť"));
+  return [h("div",{class:"hero"},h("span",{class:"thumb","aria-hidden":"true",text:emo(R)}),h("h1",{text:R.n}),h("p",{class:"muted",text:R.d})),
+    h("div",{class:"facts"},h("div",{class:"fact"},h("b",{text:casText(R.c)}),h("span",{text:"spolu"})),h("div",{class:"fact"},h("b",{text:NAR_TXT[R.q]}),h("span",{text:"náročnosť"})),h("div",{class:"fact"},h("b",{text:String(n)}),h("span",{text:"krokov"}))),
+    h("section",{class:"group"},h("div",{class:"group-h"},h("h2",{text:"Suroviny"}),h("span",{class:"muted small",text:"pre "+por})),
+      h("p",{class:"note",text:"Odškrtni, čo máš nachystané na linke."}),
+      h("ul",{class:"ing"},R.s.map((s,i)=>h("li",null,h("label",null,h("input",{type:"checkbox",id:"sur"+i,checked:!!S.mam[i],onchange:e=>{S.mam[i]=e.target.checked;}}),
+        h("span",{class:"amt",text:mnozstvo(s,f)}),h("span",null,nazov(s[2]),s[3]?h("span",{class:"muted",text:" ("+s[3]+")"}):null),
+        S.sur.length&&!mamSur(mam,s[2])&&!ZAKLAD.has(s[2])?h("span",{class:"tag"+(KORENINY.has(s[2])?" soft":""),text:KORENINY.has(s[2])?"ak máš":"dokúpiť"}):null))))),
+    f>2.5?h("p",{class:"notice",text:"Varíš veľké množstvo – použi väčší hrniec alebo pekáč a počítaj s o niečo dlhším varením či pečením."}):null];
 }
 function vCook(){
-  const R=DB[S.recept], f=porcie()/R.p, n=R.x.length, k=S.krok, out=[], mam=new Set(S.sur);
-  out.push(h("div",{class:"krokinfo",text:k<0?"Príprava":k>=n?"Hotovo":"Krok "+(k+1)+" z "+n}),
-    h("div",{class:"postup","aria-hidden":"true"},R.x.map((_,i)=>h("i",{class:i<k?"hotovo":i===k?"teraz":""}))),
-    h("h1",{text:R.n}));
-  if(T.krok!==null&&T.krok!==k)out.push(h("button",{type:"button",class:T.zvoni?"tl hlavne":"tl",id:T.zvoni?null:"lista",onclick:()=>{S.krok=T.krok;render();}},
-    T.zvoni?"Časovač kroku "+(T.krok+1)+" dobehol – pozri sa naň":"Časovač kroku "+(T.krok+1)));
-  if(k<0){
-    const por=[S.dosp?S.dosp+(S.dosp===1?" dospelý":S.dosp<5?" dospelí":" dospelých"):"",S.deti?S.deti+(S.deti===1?" dieťa":S.deti<5?" deti":" detí"):""].filter(Boolean).join(" a ");
-    out.push(h("p",{text:R.d}),
-      h("div",{class:"zhrnutie"},[R.o,"pre "+por,casText(R.c),NAR_TXT[R.q],n+" krokov"].map(t=>h("span",{class:"stitok",text:t}))),
-      h("section",{class:"karta"},h("h2",{text:"Najprv si všetko nachystaj"}),h("p",{class:"tlmeny",text:"Množstvá sú prepočítané pre tvoj počet ľudí. Odškrtni, čo máš na linke."}),
-        h("ul",{class:"suroviny"},R.s.map((s,i)=>h("li",null,h("label",null,h("input",{type:"checkbox",id:"sur"+i,checked:!!S.mam[i],onchange:e=>{S.mam[i]=e.target.checked;}}),
-          h("span",null,h("span",{class:"mn",text:mnozstvo(s,f)})," ",s[2],s[3]?" ("+s[3]+")":"",
-            S.sur.length&&!mam.has(s[2])&&!ZAKLAD.has(s[2])?h("span",{class:"treba",text:KORENINY.has(s[2])?"ak máš":"dokúpiť"}):null)))))),
-      f>2.5?h("p",{class:"oznam",text:"Varíš veľké množstvo – použi väčší hrniec alebo pekáč a počítaj s o niečo dlhším varením či pečením."}):null);
-  }else if(k<n){
-    const kr=R.x[k],min=kr[1]||0;
-    const karta=[h("p",{class:"krok-text",text:kr[0]})];
-    if(kr[2])karta.push(h("div",{class:"rada"},h("b",{text:"Rada kuchára"}),kr[2]));
-    if(min>0){
-      const moj=T.krok===k;
-      karta.push(h("div",{class:"casovac"+(moj&&T.zvoni?" zvoni":"")},
-        h("span",{class:"cas",id:moj&&!T.zvoni?"cas":null,text:moj?(T.zvoni?"00:00":mmss(Math.max(0,Math.round((T.koniec-Date.now())/1000)))):mmss(min*60)}),
-        moj&&T.zvoni?h("b",{text:"Čas vypršal. Skontroluj jedlo."}):null,
-        !moj?h("button",{type:"button",class:"tl",onclick:()=>spustiCasovac(k,min)},"Spustiť časovač"):
-          h("button",{type:"button",class:"tl",onclick:()=>{zastavCasovac();document.title="Hladoš – čo dnes navariť";render();}},T.zvoni?"Rozumiem":"Zrušiť časovač")));
-    }
-    if(hlas)karta.push(h("div",null,h("button",{type:"button",class:"cip",onclick:()=>povedz(kr[0]+(kr[2]?" Rada: "+kr[2]:""))},"Prečítať nahlas")));
-    out.push(h("section",{class:"karta"},karta));
-    const pouz=R.s.filter(s=>s[0]!=null&&!ZAKLAD.has(s[2])&&kr[0].toLowerCase().includes(s[2].split(" ")[0].slice(0,5)));
-    if(pouz.length)out.push(h("p",{class:"maly tlmeny",text:"V tomto kroku: "+pouz.map(s=>mnozstvo(s,f)+" "+s[2]).join(", ")}));
-  }else{
-    out.push(h("section",{class:"karta"},h("h2",{text:"Dobrú chuť!"}),h("p",{class:"krok-text",text:"Hotovo. Prestri stôl a zavolaj hladné krky."}),
-      h("p",{class:"tlmeny",text:"Zvyšky ulož do uzatvárateľnej nádoby a do chladničky najneskôr do 2 hodín. Spotrebuj ich do 2 – 3 dní."})));
+  const R=DB[S.recept], f=porcie()/R.p;
+  if(S.krok<0)return vDetail(R,f);
+  const K=kroky(R), n=K.length, k=S.krok, out=[];
+  setTop(k<n?"Krok "+(k+1)+" z "+n:"Hotovo",Math.min(1,(k+1)/n));
+  if(k>=n){
+    dock(h("button",{type:"button",class:"btn ghost wide",onclick:()=>{S.krok=n-1;render();}},"Späť na posledný krok"),h("button",{type:"button",class:"btn primary",onclick:()=>{zastavCasovac();drzDisplej(false);ist("list");}},"Ďalšie recepty"));
+    return [h("section",{class:"stepcard done-card"},h("span",{class:"big","aria-hidden":"true",text:"🍽️"}),h("h1",{text:"Dobrú chuť!"}),h("p",{class:"muted",text:R.n+" je hotové. Prestri stôl a zavolaj hladné krky."}),
+      h("p",{class:"note",text:"Zvyšky ulož do uzatvárateľnej nádoby a do chladničky najneskôr do 2 hodín. Spotrebuj ich do 2 – 3 dní."}))];
   }
-  out.push(h("div",{class:"navig"},
-    h("button",{type:"button",class:"tl",onclick:()=>{if(k<0){zastavCasovac();drzDisplej(false);document.title="Hladoš – čo dnes navariť";S.view="list";}else S.krok--;render();window.scrollTo(0,0);}},k<0?"Späť na zoznam":"Späť"),
-    k<n?h("button",{type:"button",class:"tl hlavne",onclick:()=>{S.krok++;render();window.scrollTo(0,0);}},k<0?"Začať variť":k===n-1?"Hotovo, podávame":"Ďalší krok")
-       :h("button",{type:"button",class:"tl hlavne",onclick:()=>{zastavCasovac();drzDisplej(false);document.title="Hladoš – čo dnes navariť";S.view="list";render();window.scrollTo(0,0);}},"Späť na recepty")));
+  const kr=K[k];
+  out.push(h("div",{class:"stephead"},h("span",{class:"stepnum",text:kr.prep?"Príprava surovín":"Krok "+(k+1)}),h("span",{class:"muted small",text:R.n})));
+  if(kr.prep){
+    out.push(h("section",{class:"stepcard"},h("p",{class:"steptext",text:"Najprv si všetko nachystaj a nakrájaj. Potom pôjde varenie samé."}),
+      h("ul",{class:"prep"},R.pr.map(([i,t],j)=>{const s=R.s[i];return h("li",null,h("label",null,h("input",{type:"checkbox",checked:S.hotovo.includes(j),onchange:()=>{prepni(S.hotovo,j);}}),
+        h("span",null,h("span",{class:"what",text:nazov(s[2])+(s[0]!=null?" – "+mnozstvo(s,f):"")}),h("span",{class:"how",text:t.charAt(0).toUpperCase()+t.slice(1)+"."}))));}))));
+  }else{
+    const low=kr.t.toLowerCase();
+    const pouz=R.s.filter(s=>!ZAKLAD.has(s[2])&&kmene(s[2]).some(st=>low.includes(st)));
+    const karta=[h("p",{class:"steptext",text:kr.t})];
+    if(pouz.length)karta.push(h("div",{class:"needs"},pouz.map(s=>h("span",{class:"need"},h("b",{text:mnozstvo(s,f)})," "+nazov(s[2])))));
+    if(kr.m>0){
+      const moj=T.krok===k, z=moj?zostava():kr.m*60, celk=moj?T.celkom:kr.m*60;
+      karta.push(h("div",{class:"timer"+(moj&&T.zvoni?" ring-done":"")},
+        h("div",{class:"ring",html:'<svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="var(--line)" stroke-width="7"/><circle id="'+(moj?"ringfill":"")+'" cx="50" cy="50" r="46" fill="none" stroke="'+(moj&&T.zvoni?"var(--hot)":"var(--brand)")+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="'+(289*(1-z/Math.max(1,celk)))+'"/></svg><span class="t" '+(moj&&!T.zvoni?"data-cas":"")+'>'+(moj&&T.zvoni?"00:00":mmss(z))+'</span>'}),
+        h("div",{class:"tb"},
+          moj&&T.zvoni?h("b",{text:"Čas vypršal – skontroluj jedlo."}):h("span",{class:"muted small",text:moj?(T.pauza?"Časovač stojí":"Časovač beží"):"Časovač na "+casText(kr.m)}),
+          !moj?h("button",{type:"button",class:"btn primary",onclick:()=>spustiCasovac(k,kr.m)},"Spustiť"):
+            T.zvoni?h("button",{type:"button",class:"btn primary",onclick:()=>{zastavCasovac();render();}},"Rozumiem"):
+            h("div",{style:"display:flex;gap:8px"},h("button",{type:"button",class:"btn ghost",style:"flex:1",onclick:pauzaCasovac},T.pauza?"Pokračovať":"Pauza"),h("button",{type:"button",class:"btn ghost",onclick:()=>{zastavCasovac();render();}},"Zrušiť")))));
+    }
+    if(kr.rada)karta.push(h("div",{class:"tip chef"},h("span",{class:"ti","aria-hidden":"true",text:"👨‍🍳"}),h("div",null,h("b",{text:"Rada kuchára"}),kr.rada)));
+    if(kr.ako)karta.push(h("div",{class:"tip how"},h("span",{class:"ti","aria-hidden":"true",text:"💡"}),h("div",null,h("b",{text:"Ako na to"}),kr.ako)));
+    if(bezL()&&pouz.some(s=>SUB[s[2]]&&LAKTOZA.has(s[2])))karta.push(h("p",{class:"note",text:"Mliečne suroviny použi v bezlaktózovej verzii."}));
+    if(hlas)karta.push(h("button",{type:"button",class:"linkbtn",style:"align-self:flex-start;display:flex;gap:6px;align-items:center",onclick:()=>povedz(kr.t+(kr.ako?" "+kr.ako:"")+(kr.rada?" Rada: "+kr.rada:""))},h("span",{html:ICO.speak}),"Prečítať nahlas"));
+    out.push(h("section",{class:"stepcard"},karta));
+  }
+  dock(back(()=>{S.krok--;render();window.scrollTo(0,0);}),h("button",{type:"button",class:"btn primary",onclick:()=>{S.krok++;render();window.scrollTo(0,0);}},k===n-1?"Hotovo, podávame":"Ďalší krok"));
   return out;
+}
+function vFloat(){
+  const w=document.getElementById("floatwrap");
+  if(S.view==="cook"&&T.krok!==null&&T.krok!==S.krok){
+    w.replaceChildren(h("button",{type:"button",class:"float"+(T.zvoni?" done":""),onclick:()=>{S.krok=T.krok;render();window.scrollTo(0,0);}},
+      h("span",{html:ICO.time}),T.zvoni?"Časovač kroku "+(T.krok+1)+" dobehol":h("span",null,"Krok "+(T.krok+1)+": ",h("span",{"data-cas":"",text:mmss(zostava())}))));
+  }else w.replaceChildren();
 }
 function render(){
   const app=document.getElementById("app");
   const obsah=S.view==="wizard"?vWizard():S.view==="list"?vList():vCook();
   app.replaceChildren(...obsah.flat().filter(Boolean));
+  vFloat();
+  document.getElementById("pata").hidden=S.view==="cook";
 }
-document.getElementById("domov").addEventListener("click",()=>{zastavCasovac();drzDisplej(false);S.view="wizard";S.step=0;render();});
+document.getElementById("domov").addEventListener("click",()=>{zastavCasovac();drzDisplej(false);S.step=0;ist("wizard");});
 document.addEventListener("keydown",e=>{if(S.view!=="cook"||e.target.tagName==="INPUT")return;
-  const n=DB[S.recept].x.length;if(e.key==="ArrowRight"&&S.krok<n){S.krok++;render();}if(e.key==="ArrowLeft"&&S.krok>-1){S.krok--;render();}});
+  const n=kroky(DB[S.recept]).length;if(e.key==="ArrowRight"&&S.krok<n){S.krok++;render();}if(e.key==="ArrowLeft"&&S.krok>-1){S.krok--;render();}});
 
 /* ---------- štart ---------- */
 Promise.all([fetch("data/recepty.json").then(r=>r.json()),fetch("data/suroviny.json").then(r=>r.json())]).then(([rec,sur])=>{
-  DB=rec;KARTY=sur.karty;ZAKLAD=new Set(sur.zaklad);
+  DB=rec;KARTY=sur.karty;ZAKLAD=new Set(sur.zaklad);SUB=sur.bezlaktozy||{};LAKTOZA=new Set(sur.laktoza||[]);
   KORENINY=new Set((KARTY.find(k=>k[0].startsWith("Koreniny"))||[0,[]])[1]);
-  const vsetky=new Set(KARTY.flatMap(k=>k[1]));S.sur=S.sur.filter(x=>vsetky.has(x));
-  document.getElementById("pocet").textContent=DB.length+" receptov v databáze";
+  VSETKY=KARTY.flatMap(k=>k[1]).filter(x=>!ZAKLAD.has(x));
+  const vs=new Set(VSETKY);S.sur=S.sur.filter(x=>vs.has(x));
+  document.getElementById("pocet").textContent=DB.length+" receptov";
   render();
-}).catch(()=>{document.getElementById("app").replaceChildren(h("p",{class:"oznam",text:"Recepty sa nepodarilo načítať. Skontroluj pripojenie a obnov stránku."}));});
+}).catch(()=>{document.getElementById("app").replaceChildren(h("p",{class:"notice",text:"Recepty sa nepodarilo načítať. Skontroluj pripojenie a obnov stránku."}));});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
