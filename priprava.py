@@ -21,7 +21,7 @@ REZY = [  # (hľadaný výraz v texte, ako to napísať)
 ]
 
 MASO_KUS = {"kuracie prsia","morčacie prsia","bravčové karé","bravčová krkovička","bravčové pliecko","bravčový bôčik",
-    "bravčová panenka","hovädzie zadné","hovädzie na guláš","hovädzí steak","jahňacie mäso","teľacie mäso","kuracia pečeň"}
+    "bravčová panenka","hovädzie zadné","hovädzie na guláš","hovädzí steak","jahňacie mäso","teľacie mäso","kuracia pečeň","srnčie mäso","diviačina","jelenie mäso"}
 MASO_CELE = {"kuracie stehná","celé kura","kuracie krídla","kačacie stehná","králik"}
 RYBA = {"losos","treska","pstruh","kapor","rybie filé","tuniak (čerstvý)"}
 MORSKE = {"krevety","mušle","kalamáre"}
@@ -31,7 +31,7 @@ KMENE = {  # podľa čoho spoznám surovinu v texte kroku
     "bravčové karé": ["mäso","karé","plát","kotlet","rezn"], "bravčová krkovička": ["mäso","krkov","plát"],
     "bravčové pliecko": ["mäso","plieck"], "bravčový bôčik": ["bôčik","mäso"], "bravčová panenka": ["panenk","mäso","medail"],
     "hovädzie zadné": ["mäso","plát"], "hovädzie na guláš": ["mäso"], "hovädzí steak": ["steak","mäso"],
-    "jahňacie mäso": ["mäso"], "teľacie mäso": ["mäso","plát"], "kuracia pečeň": ["pečeň"],
+    "jahňacie mäso": ["mäso"], "srnčie mäso": ["mäso","srnč"], "diviačina": ["mäso","diviač"], "jelenie mäso": ["mäso","jelen","medail"], "teľacie mäso": ["mäso","plát"], "kuracia pečeň": ["pečeň"],
     "losos": ["losos","ryb"], "treska": ["ryb","tresk"], "rybie filé": ["ryb","filé"], "kapor": ["kapr","ryb","porci"],
     "cibuľa": ["cibuľ"], "červená cibuľa": ["cibuľ"], "cesnak": ["cesnak"], "mrkva": ["mrkv","zelenin"],
     "zemiaky": ["zemiak"], "paprika": ["paprik","zelenin"], "paradajky": ["paradaj"], "cuketa": ["cuket","zelenin"],

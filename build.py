@@ -24,6 +24,8 @@ KARTY = [
  ("Mäso a ryby", ["kuracie prsia","kuracie stehná","celé kura","kuracie krídla","morčacie prsia","kačacie stehná",
    "bravčové karé","bravčová krkovička","bravčové pliecko","bravčový bôčik","bravčová panenka","mleté mäso",
    "hovädzie zadné","hovädzie na guláš","hovädzí steak","jahňacie mäso","teľacie mäso","králik",
+   "mleté hovädzie","mleté bravčové","mleté mäso mix","mleté kuracie",
+   "srnčie mäso","diviačina","jelenie mäso",
    "slanina","šunka","klobása","párky","údené mäso","saláma","kuracia pečeň",
    "losos","treska","pstruh","kapor","rybie filé","tuniak (čerstvý)","krevety","mušle","kalamáre"]),
  ("Mliečne a vajcia", ["vajcia","mlieko","maslo","smotana na varenie","smotana na šľahanie","kyslá smotana","crème fraîche",
@@ -81,6 +83,10 @@ BEZLAKTOZY = {
  "mascarpone": ["bezlaktózové mascarpone"],
  "parmezán": ["parmezán (prirodzene takmer bez laktózy)"],
 }
+# všeobecné náhrady: surovina z receptu -> čo z výberu ju nahradí
+NAHRADY = {"mleté mäso": ["mleté mäso mix","mleté hovädzie","mleté bravčové","mleté kuracie"]}
+SKRYTE = ["mleté mäso"]          # v receptoch áno, vo výbere nie (nahrádzajú ich konkrétne druhy)
+ZASOBY = ["hladká múka","polohrubá múka","hrubá múka","cukor","ocot","bujón","vegeta","paradajkový pretlak","škrob","prášok do pečiva","sóda bikarbóna"]
 ZAKLAD = {"soľ","čierne korenie","olej","voda"}           # predpokladá sa v každej domácnosti
 
 # alergény a obmedzenia – kód: ingrediencie
@@ -96,7 +102,7 @@ A = {
  "Z": "sezam|tahini",
  "C": "zeler|bujón|vegeta",
  "H": "horčica|majonéza",
- "B": "bravčové karé|bravčová krkovička|bravčové pliecko|bravčový bôčik|bravčová panenka|slanina|šunka|klobása|párky|údené mäso|saláma",
+ "B": "mleté bravčové|mleté mäso mix|bravčové karé|bravčová krkovička|bravčové pliecko|bravčový bôčik|bravčová panenka|slanina|šunka|klobása|párky|údené mäso|saláma",
  "K": "biele víno|červené víno|pivo|rum",
  "I": "kyslá kapusta|údené mäso|slanina|saláma|klobása|šunka|parmezán|niva|tvrdý syr|údený syr|tuniak|sardinky|ančovičky|sójová omáčka|rybacia omáčka|ocot|balzamikový ocot|špenát|avokádo|baklažán|kyslé uhorky|čalamáda|biele víno|červené víno|pivo|krevety|mušle|kalamáre|kapary|olivy",
  "D": "cukor|práškový cukor|med|javorový sirup|čokoláda|džem|ananásový kompót|broskyňový kompót|piškóty|vanilkový cukor|datle|hrozienka|kukuričné lupienky",
@@ -163,6 +169,7 @@ def main():
             m = names & MASO; f = names & RYBA
             if m: tg.add("maso")
             if names & HYDINA: tg.add("hydina")
+            if names & {"srnčie mäso","diviačina","jelenie mäso"}: tg.add("divina")
             if f: tg.add("ryba")
             if not m and not f and not names & NEVEGETAR:
                 tg.add("veget")
@@ -222,7 +229,7 @@ def main():
     with open("data/suroviny.json", "w", encoding="utf-8") as fh:
         for k, v in BEZLAKTOZY.items():
             if k not in K: sys.exit("Bez laktózy: neznáma surovina " + k)
-        json.dump({"karty": KARTY, "zaklad": sorted(ZAKLAD), "bezlaktozy": BEZLAKTOZY, "laktoza": sorted(alerg["L"])}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"karty": KARTY, "zaklad": sorted(ZAKLAD), "bezlaktozy": BEZLAKTOZY, "laktoza": sorted(alerg["L"]), "nahrady": NAHRADY, "skryte": SKRYTE, "zasoby": ZASOBY}, fh, ensure_ascii=False, separators=(",", ":"))
     # nová verzia offline vyrovnávacej pamäte, aby sa zmeny ukázali hneď
     import hashlib
     h = hashlib.md5(open("data/recepty.json","rb").read() + open("index.html","rb").read()).hexdigest()[:8]
