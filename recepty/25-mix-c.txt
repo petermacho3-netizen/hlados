@@ -1,0 +1,622 @@
+# Kuracie s ryžou a karí v jednom hrnci | Svet | ryza,hlavne,jednohrnec | 35 | 1 | 4
+Kuracie, ryža a hrášok s kari, všetko v jednom hrnci.
+- 400 g kuracie prsia
+- 250 g ryža
+- 150 g hrášok
+- 1 ks cibuľa
+- 2 ČL kari
+- 1 PL bujón
+- 2 PL olej
+> Opeč cibuľu a mäso s kari. | 8
+> Pridaj ryžu a 600 ml vývaru, duš. | 18
+> Pridaj hrášok. | 4
+
+# Zemiakový guláš s údeným | Slovensko | hlavne,jednohrnec | 45 | 1 | 4
+Guláš zo zemiakov s údeným mäsom a majoránom.
+- 1 kg zemiaky
+- 250 g údené mäso
+- 2 ks cibuľa
+- 2 PL sladká paprika
+- 1 ČL majorán
+- 2 PL olej
+> Opeč cibuľu a údené. | 8
+> Pridaj papriku, zemiaky a vodu, var. | 25
+> Dochuť majoránom.
+
+# Kurací guláš so zemiakmi | Slovensko | hlavne,jednohrnec | 50 | 1 | 4
+Rýchly guláš z kuracích stehien.
+- 600 g kuracie stehná
+- 600 g zemiaky
+- 2 ks cibuľa
+- 2 PL sladká paprika
+- 1 ks paprika
+- 2 PL olej
+> Speň cibuľu, pridaj mäso a papriku. | 10
+> Pridaj zemiaky a vodu, var. | 30
+
+# Ľahká zeleninová polievka s cestovinou | Svet | polievka,lahke | 25 | 1 | 4
+Vývar s mrkvou, cuketou a drobnou cestovinou.
+- 1 ks mrkva
+- 1 ks cuketa
+- 60 g krátke cestoviny
+- 1 PL bujón
+- 1 zväzok petržlenová vňať
+> Var zeleninu vo vývare. | 10
+> Pridaj cestovinu. | 8
+> Posyp vňaťou.
+
+# Pečené kuracie stehná s ryžou a paradajkami | Španielsko | hlavne,jednohrnec,ryza | 60 | 1 | 4
+Stehná pečené na ryži s paradajkami.
+- 4 ks kuracie stehná
+- 250 g ryža
+- 400 g krájané paradajky
+- 1 ks paprika
+- 1 ČL údená paprika
+- 1 PL bujón
+> Do pekáča daj ryžu, paradajky, papriku a 400 ml vývaru.
+> Navrch stehná s paprikou.
+> Peč prikryté na 190 °C, potom odkryté. | 55
+
+# Šošovicový guláš s údenou paprikou | Svet | hlavne,jednohrnec | 40 | 1 | 4
+Hnedá šošovica, zemiaky a údená paprika.
+- 250 g hnedá šošovica
+- 2 ks zemiaky
+- 1 ks cibuľa
+- 1 PL údená paprika
+- 400 g krájané paradajky
+- 2 PL olej
+> Speň cibuľu s paprikou. | 4
+> Pridaj šošovicu, zemiaky, paradajky a vodu, var. | 30
+
+# Rybacia polievka s paradajkami | Taliansko | polievka | 35 | 1 | 4
+Paradajková polievka s bielou rybou a fenikelom.
+- 400 g rybie filé
+- 1 ks fenikel
+- 400 g krájané paradajky
+- 1 ks cibuľa
+- 2 strúčiky cesnak
+- 2 PL olivový olej
+> Speň cibuľu, fenikel a cesnak. | 6
+> Pridaj paradajky a 700 ml vody, var. | 12
+> Pridaj rybu a var mierne. | 8
+
+# Kuracie prsia so špargľou | Svet | hlavne,lahke | 25 | 1 | 4
+Opečené kuracie so zelenou špargľou a citrónom.
+- 600 g kuracie prsia
+- 400 g špargľa
+- 1 ks citróny
+- 2 PL olivový olej
+> Opeč mäso. | 10
+> Opeč špargľu. | 5
+> Pokvapkaj citrónom.
+
+# Špargľa s vajcom a maslom | Nemecko | hlavne,lahke | 25 | 1 | 4
+Biela alebo zelená špargľa so zemiakmi a maslom.
+- 800 g špargľa
+- 600 g zemiaky
+- 4 ks vajcia
+- 60 g maslo
+> Uvar zemiaky a vajcia. | 20
+> Špargľu uvar. | 8
+> Polej rozpusteným maslom.
+
+# Fenikel pečený s parmezánom | Taliansko | priloha,lahke | 35 | 1 | 4
+Plátky feniklu pečené so syrom.
+- 2 ks fenikel
+- 40 g parmezán
+- 2 PL olivový olej
+> Fenikel nakrájaj a polej olejom.
+> Posyp parmezánom a peč na 200 °C. | 30
+
+# Kaleráb plnený mäsom | Slovensko | hlavne,pecenie | 60 | 2 | 4
+Kaleráby plnené mletým mäsom, zapečené.
+- 4 ks kaleráb
+- 300 g mleté mäso
+- 1 ks vajcia
+- 200 ml smotana na varenie
+- 60 g tvrdý syr
+> Kaleráby uvar napoly a vydlabaj. | 15
+> Mäso zmiešaj s vajcom a dužinou a naplň.
+> Zalej smotanou, posyp syrom a peč na 190 °C. | 35
+
+# Ružičkový kel so slaninou | Anglicko | priloha,hlavne | 25 | 1 | 4
+Opečený kel so slaninou a cesnakom.
+- 500 g ružičkový kel
+- 100 g slanina
+- 2 strúčiky cesnak
+- 1 PL olej
+> Kel rozpoľ a krátko povar. | 5
+> Opeč so slaninou a cesnakom. | 10
+
+# Pečený ružičkový kel s medom | Svet | priloha,lahke | 30 | 1 | 4
+Karamelizovaný kel s medom a balzamikom.
+- 500 g ružičkový kel
+- 1 PL med
+- 1 PL balzamikový ocot
+- 2 PL olivový olej
+> Kel rozpoľ a premiešaj s olejom.
+> Peč na 210 °C. | 22
+> Polej medom a balzamikom.
+
+# Pak choi s cesnakom | Čína | priloha,lahke | 10 | 1 | 4
+Rýchlo opečený pak choi so sójou.
+- 4 ks pak choi
+- 3 strúčiky cesnak
+- 2 PL sójová omáčka
+- 1 PL olej
+> Opeč cesnak a pak choi. | 4
+> Podlej sójou.
+
+# Dusená mrkva s maslom a petržlenom | Slovensko | priloha,lahke | 20 | 1 | 4
+Mladá mrkva na masle.
+- 600 g mrkva
+- 30 g maslo
+- 1 ČL cukor
+- 1 zväzok petržlenová vňať
+> Mrkvu nakrájaj a duš na masle s cukrom a trochou vody. | 15
+> Posyp vňaťou.
+
+# Zemiaková kaša | Slovensko | priloha | 25 | 1 | 4
+Hladká maslová kaša.
+- 1 kg zemiaky
+- 60 g maslo
+- 200 ml mlieko
+- * soľ
+> Zemiaky ošúp a uvar v osolenej vode. | 20
+> Sceď a rozšľahaj s maslom a horúcim mliekom. | | Studené mlieko by kašu urobilo lepkavou.
+
+# Opekané zemiaky s rascou | Slovensko | priloha | 30 | 1 | 4
+Zemiaky opečené na panvici s cibuľou a rascou.
+- 800 g zemiaky
+- 1 ks cibuľa
+- 1 ČL rasca
+- 3 PL olej
+> Uvar zemiaky v šupke. | 15
+> Nakrájaj a opeč s cibuľou a rascou. | 12
+
+# Knedľa domáca | Česko | priloha | 80 | 2 | 6
+Kysnutá knedľa varená vo vode.
+- 500 g hrubá múka
+- 10 g droždie
+- 250 ml mlieko
+- 1 ks vajcia
+- 2 ks rožky
+> Vymiesi cesto s nakrájanými rožkami. | 10
+> Nechaj kysnúť. | 30
+> Vytvaruj šúľky a var. | 25
+> Hneď nakrájaj niťou.
+
+# Dusená ryža | Svet | priloha | 25 | 1 | 4
+Sypká ryža, ktorá sa nelepí.
+- 250 g ryža
+- 500 ml voda
+- 10 g maslo
+- * soľ
+> Ryžu prepláchni a krátko opraž na masle. | 2
+> Zalej vriacou osolenou vodou a duš prikryté. | 15
+> Nechaj 5 minút postáť. | 5
+
+# Pečené cviklové hranolky | Svet | priloha,snack,lahke | 40 | 1 | 4
+Cvikla pečená s rozmarínom.
+- 4 ks cvikla
+- 2 PL olivový olej
+- 1 vetvička rozmarín
+> Cviklu ošúp a nakrájaj na hranolky.
+> Peč s olejom a rozmarínom na 210 °C. | 35
+
+# Hríbová omáčka s knedľou | Slovensko | hlavne | 35 | 1 | 4
+Smotanová omáčka zo sušených hríbov.
+- 30 g hríby (sušené)
+- 1 ks cibuľa
+- 250 ml smotana na varenie
+- 1 PL hladká múka
+- 20 g maslo
+> Hríby namoč a uvar. | 15
+> Speň cibuľu, pridaj hríby, smotanu s múkou a povar. | 8
+
+# Kuracie nugetky s ovsenými vločkami | Svet | hlavne,snack | 30 | 1 | 4
+Zdravšie nugetky obalené vo vločkách.
+- 500 g kuracie prsia
+- 80 g ovsené vločky
+- 2 ks vajcia
+- 1 ČL sladká paprika
+- 2 PL olej
+> Mäso nakrájaj a obaľ vo vajci a vločkách s paprikou.
+> Peč na 200 °C. | 20
+
+# Vajíčkové muffiny so zeleninou | Svet | ranajky,snack | 30 | 1 | 6
+Pečené vajíčka so šunkou a paprikou vo formičkách.
+- 6 ks vajcia
+- 100 g šunka
+- 1 ks paprika
+- 60 g tvrdý syr
+> Vajcia rozšľahaj, pridaj nakrájanú šunku, papriku a syr.
+> Rozlej do formičiek a peč na 180 °C. | 20
+
+# Toast so syrom a vajcom z rúry | Svet | ranajky | 15 | 1 | 2
+Toast s jamkou, do ktorej sa zapečie vajce.
+- 2 plátky toastový chlieb
+- 2 ks vajcia
+- 40 g tvrdý syr
+> Chlieb zatlač v strede, okraje posyp syrom.
+> Do jamky vbi vajce a peč na 200 °C. | 10
+
+# Jogurtový dip s pečenou paprikou | Svet | snack,lahke | 10 | 1 | 4
+Dip z jogurtu, pečenej papriky a cesnaku.
+- 200 g grécky jogurt
+- 150 g pečená paprika
+- 1 strúčik cesnak
+> Papriku sceď a osuš.
+> Rozmixuj s jogurtom a cesnakom, osoľ a nechaj vychladiť.
+
+# Domáce tortilly | Mexiko | priloha,pecenie | 40 | 2 | 8
+Mäkké pšeničné placky.
+- 300 g hladká múka
+- 150 ml voda
+- 3 PL olej
+- * soľ
+> Vypracuj cesto a nechaj odpočívať. | 15
+> Rozvaľkaj tenké placky a peč na suchej panvici. | 15
+
+# Sladké zemiaky s fazuľou a vajcom | Svet | hlavne,ranajky | 30 | 1 | 2
+Hash z batatov, fazule a volského oka.
+- 1 ks bataty
+- 100 g fazuľa
+- 2 ks vajcia
+- 1 ČL údená paprika
+- 2 PL olej
+> Bataty na kocky opeč s paprikou. | 15
+> Pridaj fazuľu a urob jamky pre vajcia. |
+> Prikry a nechaj vajcia stuhnúť. | 5
+
+# Bryndzové knedličky | Slovensko | hlavne | 40 | 2 | 4
+Zemiakové knedličky plnené bryndzou.
+- 800 g zemiaky
+- 200 g polohrubá múka
+- 1 ks vajcia
+- 200 g bryndza
+- 80 g slanina
+> Uvar zemiaky a spracuj cesto. | 25
+> Plň bryndzou a var. | 8
+> Posyp opečenou slaninou. | 5
+
+# Krupicové halušky na sladko | Slovensko | sladke | 25 | 1 | 4
+Krupica s vajcom varená ako halušky, s maslom a cukrom.
+- 200 g detská krupica
+- 2 ks vajcia
+- 200 ml mlieko
+- 40 g maslo
+- 2 PL cukor
+- 1 ČL škorica
+> Zmiešaj krupicu, vajcia a mlieko, nechaj napučať. | 10
+> Lyžicou hádž do vriacej vody. | 6
+> Polej maslom a posyp cukrom so škoricou.
+
+# Lokše s kapustou | Slovensko | hlavne | 60 | 2 | 4
+Lokše plnené dusenou kapustou.
+- 600 g zemiaky
+- 200 g hladká múka
+- 400 g kyslá kapusta
+- 1 ks cibuľa
+- 2 PL olej
+> Uvar zemiaky a upeč lokše. | 40
+> Kapustu duš s cibuľou. | 15
+> Plň lokše kapustou.
+
+# Pečený losos s hokkaidom | Svet | hlavne,lahke | 35 | 1 | 4
+Losos a tekvica z jedného plechu.
+- 600 g losos
+- 600 g tekvica hokkaido
+- 3 PL olivový olej
+- 1 ČL tymián
+> Tekvicu nakrájaj a peč s olejom. | 15
+> Pridaj lososa a dopeč. | 15
+
+# Hovädzia polievka s rezancami a zeleninou po ázijsky | Čína | polievka | 30 | 1 | 4
+Rýchla polievka s hovädzím, rezancami a sójou.
+- 300 g hovädzí steak
+- 150 g rezance
+- 1 ks mrkva
+- 2 ks pak choi
+- 4 PL sójová omáčka
+- 1 PL bujón
+> Uvar vývar so sójou a mrkvou. | 10
+> Pridaj rezance a pak choi. | 6
+> Pridaj natenko nakrájané mäso. | 2
+
+# Šošovicový šalát s pečenou zeleninou | Svet | salat,hlavne | 35 | 1 | 4
+Šošovica s pečenou paprikou, cuketou a fetou.
+- 200 g hnedá šošovica
+- 1 ks cuketa
+- 1 ks paprika
+- 100 g balkánsky syr
+- 3 PL olivový olej
+- 1 PL balzamikový ocot
+> Uvar šošovicu. | 20
+> Upeč zeleninu. | 20
+> Zmiešaj so syrom a dresingom.
+
+# Kuracie s pórom a smotanou | Francúzsko | hlavne | 30 | 1 | 4
+Kuracie mäso s dusením pórom.
+- 500 g kuracie prsia
+- 2 ks pór
+- 200 ml smotana na varenie
+- 20 g maslo
+> Opeč mäso. | 8
+> Pridaj pór a duš. | 10
+> Pridaj smotanu. | 3
+
+# Bravčové s pórom a horčicou | Svet | hlavne | 30 | 1 | 4
+Prúžky bravčového s pórom a horčicovou smotanou.
+- 500 g bravčová panenka
+- 2 ks pór
+- 1 PL horčica
+- 150 ml smotana na varenie
+- 2 PL olej
+> Opeč mäso, pridaj pór. | 12
+> Pridaj smotanu s horčicou. | 4
+
+# Ryžový nákyp s tvarohom | Slovensko | sladke,pecenie | 60 | 1 | 6
+Mliečna ryža zapečená s tvarohom a hrozienkami.
+- 200 g ryža
+- 700 ml mlieko
+- 250 g tvaroh
+- 2 ks vajcia
+- 80 g cukor
+- 50 g hrozienka
+> Uvar ryžu v mlieku. | 20
+> Zmiešaj s tvarohom, vajcami, cukrom a hrozienkami.
+> Peč na 180 °C. | 30
+
+# Pečené kuracie paličky s jogurtom | Svet | hlavne | 50 | 1 | 4
+Stehná v jogurtovej marináde s paprikou.
+- 1 kg kuracie stehná
+- 200 g biely jogurt
+- 2 ČL sladká paprika
+- 2 strúčiky cesnak
+> Marinuj stehná v jogurte s paprikou a cesnakom. | 10
+> Peč na 200 °C. | 40
+
+# Pečená paprika plnená syrom | Svet | snack,lahke | 25 | 1 | 4
+Polovice papriky so syrom a bylinkami.
+- 4 ks paprika
+- 200 g balkánsky syr
+- 1 ČL oregano
+- 2 PL olivový olej
+> Papriky rozpoľ a naplň syrom.
+> Pokvapkaj olejom a peč na 200 °C. | 20
+
+# Kuracie prsia s fazuľovými strukmi a slaninou | Svet | hlavne | 30 | 1 | 4
+Prsia so zväzočkami strukov v slanine.
+- 600 g kuracie prsia
+- 300 g fazuľové struky
+- 100 g slanina
+- 2 PL olej
+> Struky povar a zabaľ do slaniny. | 5
+> Opeč mäso a zväzočky. | 15
+
+# Vianočná kapustnica bez údeného | Slovensko | polievka | 60 | 1 | 6
+Ľahšia kapustnica len s klobásou.
+- 600 g kyslá kapusta
+- 250 g klobása
+- 1 ks cibuľa
+- 2 PL sladká paprika
+- 150 ml kyslá smotana
+> Var kapustu v 2 l vody. | 30
+> Pridaj klobásu a cibuľu s paprikou. | 20
+> Podávaj so smotanou.
+
+# Grilované cuketové plátky s fetou | Grécko | priloha,lahke | 20 | 1 | 4
+Opečená cuketa s fetou a mätou.
+- 2 ks cuketa
+- 100 g balkánsky syr
+- 1 zväzok mäta
+- 2 PL olivový olej
+> Cuketu nakrájaj pozdĺžne a opeč. | 10
+> Posyp syrom a mätou.
+
+# Brokolica s cesnakom a mandľami | Svet | priloha,lahke | 15 | 1 | 4
+Spárená brokolica opečená s cesnakom a mandľami.
+- 1 ks brokolica
+- 2 strúčiky cesnak
+- 30 g mandle
+- 2 PL olivový olej
+> Brokolicu krátko spar. | 3
+> Opeč s cesnakom a mandľami. | 4
+
+# Hrachová kaša s údeným | Česko | hlavne | 40 | 1 | 4
+Kaša z červenej šošovice s opečeným údeným a cibuľkou.
+- 300 g červená šošovica
+- 200 g údené mäso
+- 2 ks cibuľa
+- 1 ČL majorán
+> Uvar šošovicu na kašu. | 20
+> Opeč údené s cibuľou. | 10
+> Podávaj s majoránom.
+
+# Domáce pyré z hrášku a zemiakov | Svet | priloha,lahke | 25 | 1 | 4
+Zelené pyré pre deti aj dospelých.
+- 600 g zemiaky
+- 300 g hrášok
+- 40 g maslo
+- 100 ml mlieko
+> Uvar zemiaky, posledné minúty s hráškom. | 20
+> Rozmačkaj s maslom a mliekom.
+
+# Mozzarella sticks z rúry | USA | snack | 25 | 1 | 4
+Tyčinky mozzarelly v strúhanke pečené v rúre.
+- 250 g mozzarella
+- 2 ks vajcia
+- 100 g strúhanka
+- 1 ČL oregano
+- 200 ml passata
+> Mozzarellu nakrájaj a zmraz. |
+> Dvakrát obaľ a peč na 220 °C. | 8
+> Podávaj s passatou.
+
+# Pečená cuketa so strúhankou | Taliansko | priloha | 30 | 1 | 4
+Polovice cukety s bylinkovou strúhankou.
+- 2 ks cuketa
+- 40 g strúhanka
+- 30 g parmezán
+- 2 PL olivový olej
+> Cuketu rozpoľ a posyp strúhankou s parmezánom.
+> Peč na 200 °C. | 25
+
+# Kuracie prsia s fetou a olivami | Grécko | hlavne | 35 | 1 | 4
+Zapečené prsia s paradajkami, olivami a balkánskym syrom.
+- 4 ks kuracie prsia
+- 200 g cherry paradajky
+- 60 g olivy
+- 120 g balkánsky syr
+- 1 ČL oregano
+> Prsia ulož do pekáča s paradajkami a olivami.
+> Posyp syrom a oreganom.
+> Peč na 200 °C. | 25
+
+# Krúpová polievka s hubami | Slovensko | polievka | 50 | 1 | 4
+Hustá polievka s krúpami, hubami a zeleninou.
+- 100 g jačmenné krúpy
+- 200 g šampiňóny
+- 1 ks mrkva
+- 2 ks zemiaky
+- 1 ČL majorán
+- 1 PL bujón
+> Krúpy var vo vývare. | 25
+> Pridaj zeleninu a huby. | 18
+> Dochuť majoránom.
+
+# Batatové pyré s maslom | USA | priloha | 25 | 1 | 4
+Sladké pyré z batatov.
+- 800 g bataty
+- 40 g maslo
+- 1 štipka škorica
+> Bataty uvar. | 18
+> Rozmačkaj s maslom a škoricou.
+
+# Zeleninové rizoto s brokolicou a syrom | Taliansko | ryza,hlavne | 35 | 2 | 4
+Krémové rizoto s brokolicou a tvrdým syrom.
+- 300 g ryža na rizoto
+- 1 ks brokolica
+- 1 ks cibuľa
+- 1 PL bujón
+- 80 g tvrdý syr
+- 30 g maslo
+> Speň cibuľu, pridaj ryžu a postupne vývar. | 18
+> Pridaj ružičky brokolice. | 5
+> Vmiešaj syr a maslo.
+
+# Rybacie filé s paradajkami a cuketou z rúry | Svet | hlavne,lahke | 30 | 1 | 4
+Biela ryba so zeleninou na plechu.
+- 600 g rybie filé
+- 1 ks cuketa
+- 200 g cherry paradajky
+- 2 PL olivový olej
+- 1 ČL oregano
+> Zeleninu daj na plech, navrch rybu.
+> Polej olejom a peč na 200 °C. | 20
+
+# Ovsené fašírky so syrom | Slovensko | hlavne | 30 | 1 | 4
+Fašírky z vločiek, vajec a syra.
+- 150 g ovsené vločky
+- 2 ks vajcia
+- 100 g tvrdý syr
+- 1 ks cibuľa
+- 200 ml mlieko
+- 3 PL olej
+> Vločky namoč v horúcom mlieku. | 10
+> Zmiešaj s vajcami, syrom a cibuľou.
+> Opeč fašírky. | 12
+
+# Paradajková polievka s cestovinou a syrom | Slovensko | polievka | 25 | 1 | 4
+Detská paradajková polievka s písmenkami.
+- 500 ml passata
+- 60 g krátke cestoviny
+- 1 PL cukor
+- 60 g tvrdý syr
+- 1 PL bujón
+> Passatu povar s 600 ml vývaru a cukrom. | 8
+> Pridaj cestovinu. | 8
+> Podávaj so syrom.
+
+# Pečené kura s citrónom a rozmarínom | Taliansko | hlavne | 90 | 2 | 6
+Celé kura s citrónom vo vnútri.
+- 1 ks celé kura
+- 2 ks citróny
+- 3 vetvičky rozmarín
+- 4 strúčiky cesnak
+- 3 PL olivový olej
+> Kura natri olejom a soľou, do vnútra daj citrón, cesnak a rozmarín.
+> Peč na 190 °C. | 80
+
+# Malinový pohár s tvarohom | Svet | sladke,lahke | 10 | 1 | 4
+Vrstvy tvarohového krému, malín a rozdrvených piškót.
+- 250 g tvaroh
+- 200 g biely jogurt
+- 2 PL med
+- 250 g maliny
+- 80 g piškóty
+> Tvaroh vymiešaj s jogurtom a medom.
+> Do pohárov vrstvi piškóty, krém a maliny.
+
+# Višňová bublanina | Slovensko | sladke,pecenie | 50 | 1 | 8
+Piškótové cesto s kyslými višňami.
+- 4 ks vajcia
+- 150 g cukor
+- 250 g polohrubá múka
+- 100 ml olej
+- 150 ml mlieko
+- 1 ČL prášok do pečiva
+- 400 g višne
+> Vajcia vyšľahaj s cukrom, pridaj olej, mlieko a múku s práškom.
+> Vylej na plech a posyp višňami.
+> Peč na 180 °C. | 30
+
+# Ryžové lečo z pohára | Slovensko | hlavne,ryza,jednohrnec | 25 | 1 | 4
+Najrýchlejšia večera zo zásob: lečo, ryža a vajce.
+- 1 konzerva lečo
+- 250 g ryža
+- 4 ks vajcia
+- 1 PL olej
+> Uvar ryžu. | 15
+> Lečo zohrej, zamiešaj vajcia. | 5
+> Podávaj s ryžou.
+
+# Cestoviny s údeným syrom a slaninou | Slovensko | cestoviny,hlavne | 20 | 1 | 4
+Krémové cestoviny s údeným syrom a smotanou.
+- 400 g krátke cestoviny
+- 150 g údený syr
+- 100 g slanina
+- 200 ml smotana na varenie
+> Uvar cestoviny. | 10
+> Opeč slaninu, pridaj smotanu a nastrúhaný syr. | 6
+> Premiešaj s cestovinou.
+
+# Cottage šalát s reďkovkou a uhorkou | Svet | salat,lahke,ranajky | 10 | 1 | 2
+Ľahký šalát z cottage syra a chrumkavej zeleniny.
+- 250 g cottage
+- 1 ks uhorka
+- 6 ks reďkovka
+- 1 zväzok pažítka
+> Zeleninu nakrájaj nadrobno.
+> Zmiešaj s cottage a pažítkou, osoľ.
+
+# Celozrnné lievance s jogurtom | Svet | ranajky,sladke | 20 | 1 | 4
+Nadýchané lievance z celozrnnej múky.
+- 200 g celozrnná múka
+- 2 ČL prášok do pečiva
+- 2 ks vajcia
+- 250 ml mlieko
+- 1 PL med
+- 200 g biely jogurt
+> Zmiešaj múku, prášok, vajcia, mlieko a med.
+> Peč malé lievance. | 12
+> Podávaj s jogurtom.
+
+# Pečené zemiaky s crème fraîche a pažítkou | Svet | priloha,snack | 50 | 1 | 4
+Zemiaky v šupke s krémovou omáčkou.
+- 4 ks zemiaky
+- 200 g crème fraîche
+- 1 zväzok pažítka
+> Zemiaky upeč v alobale na 200 °C. | 45
+> Rozkroj a naplň crème fraîche s pažítkou.
