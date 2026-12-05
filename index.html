@@ -96,7 +96,7 @@ main{max-width:680px;margin:0 auto;padding:18px 18px calc(120px + env(safe-area-
 .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:0 14px;min-height:52px;box-shadow:var(--shadow)}
 .search input{flex:1;border:0;outline:0;background:transparent;font-size:17px;min-width:0}
 .search svg{flex:none;color:var(--muted)}
-.cats{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px;padding:2px 18px 4px;scrollbar-width:none}
+.cats{position:relative;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px;padding:2px 18px 4px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cat{flex:none;scroll-snap-align:start;border-radius:999px;padding:9px 15px;font-weight:700;font-size:15px;background:var(--card);border:1.5px solid var(--line);color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:7px}
 .cat[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -407,7 +407,7 @@ function vWizard(){
           return zobraz.length?h("div",{class:"chips"},zobraz.map(x=>chipSur(x))):h("p",{class:"note",text:"V tejto kategórii taká surovina nie je."});})()));
     if(ki===N-1)out.push(h("label",{class:"toggle"},h("input",{type:"checkbox",id:"dokupit",checked:S.dokupit,onchange:e=>{S.dokupit=e.target.checked;}}),h("span",{text:"Pár vecí môžem dokúpiť (najviac 3)"})));
     const dalej=()=>{if(!S.prejdene.includes(ki))S.prejdene.push(ki);S.hladaj="";
-      if(ki<N-1){S.karta=ki+1;}else{S.step++;}render();window.scrollTo(0,0);};
+      if(ki<N-1){S.karta=ki+1;S._posun=120;}else{S.step++;}render();window.scrollTo(0,0);};
     dock(back(()=>{S.hladaj="";if(ki>0)S.karta=ki-1;else S.step--;render();window.scrollTo(0,0);}),
       h("button",{type:"button",class:"btn primary"+(vTejto?"":" none"),onclick:dalej},vTejto?(ki<N-1?"Hotovo, ďalšia kategória":"Hotovo, pokračovať"):"Nič z toho nemám"));
     return out;
@@ -536,6 +536,11 @@ function render(){
   const app=document.getElementById("app");
   const obsah=S.view==="wizard"?vWizard():S.view==="list"?vList():vCook();
   app.replaceChildren(...obsah.flat().filter(Boolean));
+  // lišta kategórií: aktívnu kategóriu vždy posuň do stredu, aby bola vidieť
+  const lista=app.querySelector(".cats"), akt=lista&&lista.querySelector('[aria-selected="true"]');
+  if(lista&&akt){const ciel=akt.offsetLeft-(lista.clientWidth-akt.offsetWidth)/2;
+    lista.scrollLeft=Math.max(0,ciel-(S._posun||0));S._posun=0;
+    requestAnimationFrame(()=>lista.scrollTo({left:Math.max(0,ciel),behavior:"smooth"}));}
   vFloat();
   document.getElementById("pata").hidden=S.view==="cook";
 }

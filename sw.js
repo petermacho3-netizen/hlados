@@ -1,5 +1,5 @@
 // Hladoš – offline režim. Pri každej zmene receptov sa VERZIA mení automaticky v build.py.
-const VERZIA = "hlados-5f7fa589";
+const VERZIA = "hlados-93b8f691";
 const SUBORY = ["./", "index.html", "data/recepty.json", "data/suroviny.json", "icon.svg", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 
 self.addEventListener("install", e => {
