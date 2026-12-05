@@ -100,6 +100,9 @@ main{max-width:680px;margin:0 auto;padding:18px 18px calc(120px + env(safe-area-
 .cats::-webkit-scrollbar{display:none}
 .cat{flex:none;scroll-snap-align:start;border-radius:999px;padding:9px 15px;font-weight:700;font-size:15px;background:var(--card);border:1.5px solid var(--line);color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:7px}
 .cat[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cat:disabled{opacity:.4}
+.cat.done{border-color:var(--brand-line);color:var(--brand)}
+.btn.primary.none{background:var(--ink);color:var(--bg)}
 .cat b{font-size:12px;min-width:20px;height:20px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
 .group{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
 .group-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -228,7 +231,7 @@ const STOP = new Set(["kyslá","biely","biela","tvrdý","hladká","polohrubá","
 
 let DB=[], KARTY=[], ZAKLAD=new Set(), KORENINY=new Set(), SUB={}, LAKTOZA=new Set(), VSETKY=[], NAHR={}, SKRYTE=new Set(), ZASOBY=new Set();
 let S = {view:"wizard",step:0,chut:[],sur:[],karta:0,hladaj:"",dokupit:true,cas:45,dosp:2,deti:0,nar:1,intol:[],
-         vysledky:[],strana:0,oznam:"",recept:null,krok:-1,mam:[],hotovo:[]};
+         vysledky:[],strana:0,oznam:"",recept:null,krok:-1,mam:[],hotovo:[],prejdene:[]};
 let T={krok:null,koniec:0,celkom:0,zvoni:false,pauza:0}, tik=null, audio=null, zamok=null, hlas=null;
 
 try{const u=JSON.parse(localStorage.getItem("hlados")||"null");if(u)Object.assign(S,{sur:u.sur||[],intol:u.intol||[],dosp:u.dosp??2,deti:u.deti??0});}catch(e){}
@@ -382,28 +385,32 @@ function vWizard(){
         onclick:()=>{if(!t)S.chut=[];else prepni(S.chut,t);render();}},h("span",{class:"em","aria-hidden":"true",text:e}),h("span",{text:n})))));
   }
   if(k===1){
-    const q=S.hladaj.trim().toLowerCase();
-    out.push(h("div",{class:"lead"},h("h1",{text:"Čo máš doma?"}),h("p",{class:"muted",text:"Zaklikni, čo máš v chladničke a v špajzi. Soľ, korenie, olej a vodu rátam vždy."})),
-      h("label",{class:"search"},h("span",{html:ICO.search}),h("input",{id:"hladaj",type:"search",placeholder:"Hľadaj surovinu, napr. syr",value:S.hladaj,autocomplete:"off",
-        oninput:e=>{S.hladaj=e.target.value;render();const i=document.getElementById("hladaj");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}}})));
-    if(q){
-      const najdene=VSETKY.filter(x=>x.toLowerCase().includes(q));
-      out.push(h("section",{class:"group"},h("div",{class:"group-h"},h("h3",{text:"Výsledky hľadania"}),h("button",{type:"button",class:"linkbtn",onclick:()=>{S.hladaj="";render();}},"Zrušiť")),
-        najdene.length?h("div",{class:"chips"},najdene.map(x=>chipSur(x))):h("p",{class:"note",text:"Takú surovinu v zozname nemám. Skús iný názov."})));
-    }else{
-      const [nazovKarty,zoznam]=KARTY[S.karta];
-      out.push(h("div",{class:"cats",role:"tablist"},KARTY.map(([n,z],i)=>{const p=z.filter(x=>S.sur.includes(x)).length;
-          return h("button",{type:"button",class:"cat",role:"tab","aria-selected":String(i===S.karta),onclick:e=>{S.karta=i;render();document.querySelectorAll(".cat")[i]?.scrollIntoView({inline:"center",block:"nearest"});}},n,p?h("b",{text:p}):null);})),
-        h("section",{class:"group",role:"tabpanel"},
-          h("div",{class:"group-h"},h("h3",{text:nazovKarty}),
-            h("button",{type:"button",class:"linkbtn",onclick:()=>{const vsetky=zoznam.every(x=>ZAKLAD.has(x)||SKRYTE.has(x)||S.sur.includes(x));
-              if(vsetky)S.sur=S.sur.filter(x=>!zoznam.includes(x));else zoznam.forEach(x=>{if(!S.sur.includes(x)&&!ZAKLAD.has(x)&&!SKRYTE.has(x))S.sur.push(x);});uloz();render();}},
-              zoznam.every(x=>ZAKLAD.has(x)||SKRYTE.has(x)||S.sur.includes(x))?"Zrušiť všetko":"Označiť všetko")),
-          nazovKarty==="Bez laktózy"?h("p",{class:"note",text:"Bezlaktózové a rastlinné výrobky. Recepty s mliekom, smotanou či syrom ti s nimi ponúknem aj pri intolerancii na laktózu."}):null,
-          h("div",{class:"chips"},zoznam.filter(x=>!ZAKLAD.has(x)&&!SKRYTE.has(x)).map(x=>chipSur(x)))));
-    }
-    out.push(h("label",{class:"toggle"},h("input",{type:"checkbox",id:"dokupit",checked:S.dokupit,onchange:e=>{S.dokupit=e.target.checked;}}),h("span",{text:"Pár vecí môžem dokúpiť (najviac 3)"})),
-      h("p",{class:"note"},S.sur.length?["Vybrané: ",h("b",{text:String(S.sur.length)})," · ",h("button",{type:"button",class:"linkbtn",onclick:()=>{S.sur=[];uloz();render();}},"Vymazať výber")]:"Nič nevybrané – ponúknem recepty pre bežne zásobenú domácnosť."));
+    const q=S.hladaj.trim().toLowerCase(), N=KARTY.length, ki=S.karta;
+    const [nazovKarty,zoznam]=KARTY[ki];
+    const viditelne=zoznam.filter(x=>!ZAKLAD.has(x)&&!SKRYTE.has(x));
+    const vTejto=viditelne.filter(x=>S.sur.includes(x)).length;
+    setTop("Suroviny "+(ki+1)+" z "+N,(1+(ki+1)/N)/6);
+    out.push(h("div",{class:"lead"},h("span",{class:"stepnum",text:"Kategória "+(ki+1)+" z "+N}),h("h1",{text:nazovKarty}),
+        h("p",{class:"muted",text:"Zaklikni, čo z toho máš doma. Ak nič, daj „Nič z toho nemám“. Soľ, korenie, olej a vodu rátam vždy."})),
+      h("div",{class:"cats",role:"tablist","aria-label":"Kategórie surovín"},KARTY.map(([n,z],i)=>{const p=z.filter(x=>S.sur.includes(x)).length, bol=S.prejdene.includes(i);
+          return h("button",{type:"button",class:"cat"+(bol&&i!==ki?" done":""),role:"tab","aria-selected":String(i===ki),disabled:!bol&&i!==ki,
+            onclick:()=>{S.karta=i;S.hladaj="";render();window.scrollTo(0,0);}},bol&&i!==ki?"✓ ":"",n,p?h("b",{text:p}):null);})),
+      h("label",{class:"search"},h("span",{html:ICO.search}),h("input",{id:"hladaj",type:"search",placeholder:"Hľadaj v tejto kategórii",value:S.hladaj,autocomplete:"off",
+        oninput:e=>{S.hladaj=e.target.value;render();const i=document.getElementById("hladaj");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}}})),
+      h("section",{class:"group",role:"tabpanel"},
+        h("div",{class:"group-h"},h("h3",{text:vTejto?"Vybrané: "+vTejto:"Zatiaľ nič"}),
+          h("button",{type:"button",class:"linkbtn",onclick:()=>{const vsetky=viditelne.every(x=>S.sur.includes(x));
+            if(vsetky)S.sur=S.sur.filter(x=>!viditelne.includes(x));else viditelne.forEach(x=>{if(!S.sur.includes(x))S.sur.push(x);});uloz();render();}},
+            viditelne.every(x=>S.sur.includes(x))?"Zrušiť všetko":"Mám všetko")),
+        nazovKarty==="Bez laktózy"?h("p",{class:"note",text:"Bezlaktózové a rastlinné výrobky. Recepty s mliekom, smotanou či syrom ti s nimi ponúknem aj pri intolerancii na laktózu."}):null,
+        (()=>{const zobraz=q?viditelne.filter(x=>x.toLowerCase().includes(q)):viditelne;
+          return zobraz.length?h("div",{class:"chips"},zobraz.map(x=>chipSur(x))):h("p",{class:"note",text:"V tejto kategórii taká surovina nie je."});})()));
+    if(ki===N-1)out.push(h("label",{class:"toggle"},h("input",{type:"checkbox",id:"dokupit",checked:S.dokupit,onchange:e=>{S.dokupit=e.target.checked;}}),h("span",{text:"Pár vecí môžem dokúpiť (najviac 3)"})));
+    const dalej=()=>{if(!S.prejdene.includes(ki))S.prejdene.push(ki);S.hladaj="";
+      if(ki<N-1){S.karta=ki+1;}else{S.step++;}render();window.scrollTo(0,0);};
+    dock(back(()=>{S.hladaj="";if(ki>0)S.karta=ki-1;else S.step--;render();window.scrollTo(0,0);}),
+      h("button",{type:"button",class:"btn primary"+(vTejto?"":" none"),onclick:dalej},vTejto?(ki<N-1?"Hotovo, ďalšia kategória":"Hotovo, pokračovať"):"Nič z toho nemám"));
+    return out;
   }
   if(k===2){
     out.push(h("div",{class:"lead"},h("h1",{text:"Koľko máš času?"}),h("p",{class:"muted",text:"Príprava aj varenie dokopy."})),
@@ -429,7 +436,7 @@ function vWizard(){
       S.intol.length?h("p",{class:"note",text:"Pri alergii si vždy skontroluj aj zloženie na obale kupovaných vecí (bujón, vegeta, údeniny, omáčky)."+(S.intol.includes("D")?" Pri cukrovke sleduj aj prílohy – zemiaky, ryžu a cestoviny.":"")}):null);
   }
   dock(k>0?back(()=>{S.step--;render();window.scrollTo(0,0);}):null,
-    k<5?h("button",{type:"button",class:"btn primary",onclick:()=>{S.step++;S.hladaj="";render();window.scrollTo(0,0);}},k===0&&!S.chut.length?"Hocičo, ďalej":"Ďalej")
+    k<5?h("button",{type:"button",class:"btn primary",onclick:()=>{S.step++;S.hladaj="";if(S.step===1&&!S.prejdene.length)S.karta=0;render();window.scrollTo(0,0);}},k===0&&!S.chut.length?"Hocičo, ďalej":"Ďalej")
        :h("button",{type:"button",class:"btn primary",onclick:hladaj},"Nájdi mi 10 receptov"));
   return out;
 }
@@ -532,7 +539,7 @@ function render(){
   vFloat();
   document.getElementById("pata").hidden=S.view==="cook";
 }
-document.getElementById("domov").addEventListener("click",()=>{zastavCasovac();drzDisplej(false);S.step=0;ist("wizard");});
+document.getElementById("domov").addEventListener("click",()=>{zastavCasovac();drzDisplej(false);S.step=0;S.karta=0;S.prejdene=[];ist("wizard");});
 document.addEventListener("keydown",e=>{if(S.view!=="cook"||e.target.tagName==="INPUT")return;
   const n=kroky(DB[S.recept]).length;if(e.key==="ArrowRight"&&S.krok<n){S.krok++;render();}if(e.key==="ArrowLeft"&&S.krok>-1){S.krok--;render();}});
 
